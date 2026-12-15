@@ -1,0 +1,23 @@
+# Changelog
+
+What changed in each SendCtrl release. Every release on the [Releases page](https://github.com/VoidedKN0X/SendCtrl/releases) also lists the exact changes in that build.
+
+To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
+
+## v0.1.0 (2026-12-15)
+
+The first Android version of SendCtrl, the Ctrl series' LocalSend-compatible file sharing app (until now only on Linux phones).
+
+### New
+- **LocalSend protocol v2.2** (and v1 for old apps): works with the official LocalSend apps and with SendCtrl for Linux. HTTPS with this phone's own certificate, multicast discovery, register, info, prepare-upload, upload, cancel, PINs, checksums.
+- **Receive** files, folders, text and links: incoming requests with the file list, tick what you want, pick another folder for this transfer, accept or decline. **Quick save** off, from favourites, or on.
+- Files go to **Downloads/SendCtrl** without a storage permission, or a folder you pick. Folders keep their structure; taken names get " (1)".
+- **Messages:** copy, open the link, or reply.
+- **Progress** with percentage, speed, time left and every file's state; cancel either way. **Auto finish** closes it when everything arrived.
+- **Receive history**, stored encrypted: open, show in folder, copy, delete (with the file if you like), clear.
+- **Receive PIN** (3 wrong tries per device, then refused) and **SHA-256 checksums** both ways.
+- **Send** files, a folder, a text or the clipboard; **"Send with SendCtrl"** in every app's share menu. **Single**, **Multiple** or **Link** (share via a web address for devices without LocalSend).
+- **Nearby devices**, **Refresh**, **Scan** the network, **add by address**, and **favourites** you can send to by their last address.
+- **Run in the background** (optional): keeps receiving with SendCtrl closed and after a restart, with requests as notifications with Accept and Decline.
+- **Settings backup** that works as SendCtrl for Linux's settings.json, both ways; the **app lock** with PIN and fingerprint, **Hide in screenshots** and **Hide in recent apps**.
+- English, Dutch, French and German.

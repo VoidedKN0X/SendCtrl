@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SendCtrl</string>
+    <string name="group_about">About</string>
+    <string name="support_title">Support SendCtrl</string>
+    <string name="bugs_title">Report a bug</string>
+    <string name="bugs_subtitle">Found a problem or have an idea? Open an issue on GitHub</string>
+    <string name="source_title">Source code</string>
+    <string name="source_subtitle">github.com/VoidedKN0X/SendCtrl</string>
+    <string name="licence_title">Licence</string>
+    <string name="licence_subtitle">GNU General Public License v3.0</string>
+    <string name="about_footer">SendCtrl %1$s · VKNXWorks</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <!-- You page (tap the profile picture) -->
+    <string name="you_title">You</string>
+    <string name="label_profile">Profile</string>
+    <string name="label_app">App</string>
+    <string name="label_lock_brand">VKNXWorks · Ctrl</string>
+    <string name="you_this_phone">This phone</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Tabs -->
+
+    <!-- Units -->
+
+    <!-- Privacy and security: the shared Ctrl series app lock -->
+    <string name="group_privacy">Privacy and security</string>
+    <string name="app_lock">App lock</string>
+    <string name="hide_screenshots">Hide in screenshots</string>
+    <string name="hide_screenshots_subtitle">Screenshots and screen recordings show a blank screen</string>
+    <string name="hide_recents">Hide in recent apps</string>
+    <string name="hide_recents_subtitle">The recent apps view shows a blank card instead of the app</string>
+    <string name="lock_title">Locked</string>
+    <string name="lock_prompt_title">Unlock SendCtrl</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_use_fingerprint">Use fingerprint</string>
+    <string name="lock_fingerprint_failed">Couldn\'t unlock with your fingerprint. Use your PIN.</string>
+    <string name="lock_fingerprint_changed">A fingerprint was added or removed. Unlock with your PIN, then turn fingerprint unlock on again.</string>
+    <string name="lock_enter_pin">Enter your PIN</string>
+    <string name="lock_pin_required">Enter your PIN. It\'s needed after a restart and every 72 hours.</string>
+    <string name="lock_wrong_pin">Wrong PIN</string>
+    <string name="lock_too_many">Too many tries. Try again in %1$d s</string>
+    <string name="lock_forgot">Forgot PIN?</string>
+    <string name="lock_forgot_title">Forgot your PIN?</string>
+    <string name="lock_forgot_screen_lock">Your phone\'s screen lock is asked for first, so only you can reset it.</string>
+    <string name="lock_reset_prompt_title">Reset SendCtrl\'s app lock</string>
+    <string name="lock_reset_prompt_subtitle">Use your phone\'s screen lock to confirm it\'s you</string>
+    <string name="lock_reset_prompt_failed">Couldn\'t show the screen lock prompt</string>
+    <string name="lock_choose_pin">Choose an app PIN</string>
+    <string name="lock_change_pin">Change app PIN</string>
+    <string name="lock_change_intro">At least %1$d digits, different from your phone\'s PIN.</string>
+    <string name="lock_change_pin_subtitle">At least %1$d digits, separate from your phone\'s PIN</string>
+    <string name="lock_turn_off">Turn off app lock</string>
+    <string name="lock_turn_off_intro">Enter your app PIN to turn the lock off.</string>
+    <string name="lock_enter_current_pin">Enter your current PIN</string>
+    <string name="lock_repeat_pin">Enter the same PIN again</string>
+    <string name="lock_pin_too_easy">Too easy to guess. Try a less obvious PIN.</string>
+    <string name="lock_pin_mismatch">The PINs didn\'t match. Start again.</string>
+    <string name="lock_save_failed">Couldn\'t save the PIN. Try again.</string>
+    <string name="lock_ok">OK</string>
+    <string name="lock_next">Next</string>
+    <string name="lock_done">Done</string>
+    <string name="lock_delete_digit">Delete</string>
+    <string name="lock_fingerprint">Unlock with fingerprint</string>
+    <string name="lock_fingerprint_subtitle">Only strong biometrics such as your fingerprint, checked by the phone\'s secure hardware. The PIN is still needed after a restart and every 72 hours.</string>
+    <string name="lock_fingerprint_unavailable">Set up a fingerprint on this phone first</string>
+    <string name="lock_fingerprint_setup_failed">Couldn\'t set up fingerprint unlock</string>
+    <string name="lock_fingerprint_enable_title">Turn on fingerprint unlock</string>
+    <string name="lock_fingerprint_enable_subtitle">Confirm your fingerprint</string>
+    <string name="lock_again">Lock again</string>
+    <string name="lock_again_immediately">As soon as you leave the app</string>
+    <string name="lock_again_1m">After 1 minute away</string>
+    <string name="lock_again_5m">After 5 minutes away</string>
+    <string name="lock_again_15m">After 15 minutes away</string>
+    <string name="lock_again_1h">After 1 hour away</string>
+    <string name="lock_again_restart">Only when the app restarts</string>
+    <string name="back">Back</string>
+    <string name="selected">Selected</string>
+    <string name="save">Save</string>
+
+    <!-- Common -->
+    <string name="clear">Clear</string>
+
+    <!-- Tabs -->
+
+    <!-- Calculator -->
+
+    <!-- Memory and named values -->
+
+    <!-- History -->
+
+    <!-- "Calculate" in other apps' text selection -->
+
+    <!-- Converter -->
+
+    <!-- Work tools -->
+
+    <!-- Settings -->
+
+    <!-- Settings export and import -->
+    <string name="pulse_appearance">Appearance</string>
+    <string name="pulse_wallpaper">Colour from wallpaper</string>
+    <string name="pulse_wallpaper_subtitle">Use your wallpaper\'s colour as the accent instead of this app\'s own</string>
+    <string name="island_reduce_transparency">Reduce transparency</string>
+    <string name="island_reduce_transparency_subtitle">Solid panels instead of glass, nothing blurred</string>
+    <!-- Easter eggs -->
+    <string name="more">More</string>
+    <string name="open">Open</string>
+    <string name="copy">Copy</string>
+    <string name="add">Add</string>
+    <string name="done">Done</string>
+    <string name="remove">Remove</string>
+    <string name="settings_subtitle">Receiving, sending, network, background, privacy and backup</string>
+    <string name="app_lock_subtitle">Ask for an app PIN (and optionally your fingerprint) when opening SendCtrl. Receiving in the background keeps working</string>
+    <string name="lock_prompt_subtitle">Your receive history</string>
+    <string name="lock_forgot_body">The PIN can\'t be recovered. SendCtrl will turn the app lock off and clear the receive history; the received files stay where they are.</string>
+    <string name="lock_forgot_confirm">Turn off and clear history</string>
+    <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, you can reset the app lock; the receive history is then cleared.</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_footer">Only the settings: not the PINs, this phone\'s certificate, the history or the folder you picked, which belong to this phone.</string>
+    <string name="backup_save">Save settings to a file</string>
+    <string name="backup_save_sub">Works as SendCtrl for Linux\'s settings.json</string>
+    <string name="backup_restore">Restore settings from a file</string>
+    <string name="backup_restore_sub">Also a settings.json from SendCtrl for Linux. Shows what will be replaced first</string>
+    <string name="backup_restore_title">Replace your settings?</string>
+    <string name="backup_restore_body">Saved on %1$s.\n\nYour settings will be replaced by the ones in the file. The PINs, the folder you picked and the app lock stay as they are.\n\nPrivacy settings can only get stricter: the file can turn encryption on, make Quick save ask more, make Lock again sooner and turn hiding on, never the other way round.</string>
+    <string name="backup_restore_confirm">Replace</string>
+    <string name="backup_saved">Settings saved</string>
+    <string name="backup_save_failed">Couldn\'t save the file</string>
+    <string name="backup_restored">Settings restored</string>
+    <string name="backup_not_valid">This isn\'t a SendCtrl settings file</string>
+    <string name="backup_too_new">This file is from a newer SendCtrl. Update the app first.</string>
+    <string name="privacy_footer">SendCtrl has no analytics or tracking. It only talks to devices on your own network.</string>
+    <string name="label_footer_badges">LocalSend · Protocol 2.2 · Google-free · Telemetry-free</string>
+    <string name="you_offline">Your own network only · no cloud</string>
+    <string name="tab_receive">Receive</string>
+    <string name="tab_send">Send</string>
+    <string name="receive">Receive</string>
+    <string name="send">Send</string>
+    <string name="history">History</string>
+    <string name="no_network">No network</string>
+    <string name="port_word">port</string>
+    <string name="ready_to_receive">Ready to receive</string>
+    <string name="not_receiving">Not receiving</string>
+    <string name="listen_failed">Couldn\'t listen on port %1$d: %2$s</string>
+    <string name="receiving_off">Receiving is off in Settings.</string>
+    <string name="no_network_hint">Not connected to a network. Others can\'t find this phone until it joins Wi-Fi or a hotspot.</string>
+    <string name="receive_hint">Open LocalSend or SendCtrl on the other device, on the same network.</string>
+    <string name="quick_save">Quick save</string>
+    <string name="off">Off</string>
+    <string name="on">On</string>
+    <string name="favourites">Favourites</string>
+    <string name="from_favourites">From favourites</string>
+    <string name="quick_save_on_toast">Everything sent to you is saved without asking</string>
+    <string name="quick_save_note">Off: you accept every request. Favourites: requests from your favourite devices are saved by themselves. On: everything is saved without asking.</string>
+    <string name="recently_received">Recently received</string>
+    <string name="nothing_received">Nothing received yet</string>
+    <string name="files_saved_in">Files are saved in %1$s</string>
+    <string name="see_all">See all</string>
+    <string name="downloads_sendctrl">Downloads/SendCtrl</string>
+    <string name="history_empty_body">Files and messages sent to you show up here.</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_title">Clear the history?</string>
+    <string name="clear_history_body">The received files stay where they are.</string>
+    <string name="show_in_folder">Show in folder</string>
+    <string name="delete">Delete</string>
+    <string name="delete_from_history">Delete from history?</string>
+    <string name="also_delete_file">Also delete \"%1$s\" from this phone?</string>
+    <string name="history_only">History only</string>
+    <string name="delete_file_too">Delete file too</string>
+    <string name="file_gone">The file isn\'t there any more</string>
+    <string name="no_app_file">No app can open this file</string>
+    <string name="no_app_link">No app can open this link</string>
+    <string name="no_file_manager">No file manager to show the folder</string>
+    <string name="copied">Copied</string>
+    <string name="selection">Selection</string>
+    <string name="file">File</string>
+    <string name="folder">Folder</string>
+    <string name="text">Text</string>
+    <string name="paste">Paste</string>
+    <string name="text_note">Shown as a message on the other device. Long text arrives as a .txt file.</string>
+    <string name="nothing_to_send">Nothing to send there</string>
+    <string name="clipboard_empty">The clipboard is empty</string>
+    <string name="pick_first">Pick something to send first</string>
+    <string name="one_item">1 item</string>
+    <string name="n_items">%1$d items</string>
+    <string name="and_n_more">and %1$d more</string>
+    <string name="edit">Edit</string>
+    <string name="nearby_devices">Nearby devices</string>
+    <string name="refresh">Refresh</string>
+    <string name="scan">Scan the network</string>
+    <string name="scanning_toast">Asking every address on this network…</string>
+    <string name="add_by_address">Add by address</string>
+    <string name="add_by_address_note">When a device doesn\'t show up by itself, enter the address it shows on its Receive screen.</string>
+    <string name="ip_address">IP address</string>
+    <string name="port">Port</string>
+    <string name="looking_for">Looking for %1$s…</string>
+    <string name="found_name">Found %1$s</string>
+    <string name="no_device_at">No LocalSend device answered at %1$s</string>
+    <string name="mode_single">Single</string>
+    <string name="mode_multiple">Multiple</string>
+    <string name="mode_link">Link</string>
+    <string name="share_via_link">Share via link</string>
+    <string name="share_via_link_sub">Devices without LocalSend open a web address on this network and download what you picked</string>
+    <string name="looking_for_devices">Looking for devices…</string>
+    <string name="looking_hint">Open LocalSend or SendCtrl on the other device, on the same Wi-Fi. If it doesn\'t show up, tap Scan or add it by address.</string>
+    <string name="send_to_one">Send to 1 device</string>
+    <string name="send_to_n">Send to %1$d devices</string>
+    <string name="sending_to_n">Sending to %1$d devices</string>
+    <string name="favourite">Favourite</string>
+    <string name="added_to_favourites">Added to favourites</string>
+    <string name="removed_from_favourites">Removed from favourites</string>
+    <string name="add_files">Add files</string>
+    <string name="nothing_picked">Nothing picked</string>
+    <string name="no_favourites">No favourites yet</string>
+    <string name="nearby">nearby</string>
+    <string name="rename">Rename</string>
+    <string name="favourites_note">Tap the heart next to a nearby device to add it. With Quick save set to Favourites, what your favourites send is saved without asking.</string>
+    <string name="not_reachable">%1$s isn\'t reachable</string>
+    <string name="another_device_answers">Another device answers at %1$s\'s address now</string>
+    <string name="incoming_request">Incoming request</string>
+    <string name="wants_file">wants to send you a file (%1$s)</string>
+    <string name="wants_files">wants to send you %1$d files (%2$s)</string>
+    <string name="not_verified">Not verified: this device didn\'t prove who it is</string>
+    <string name="files">Files</string>
+    <string name="save_to">Save to</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+    <string name="withdrew">%1$s withdrew the request</string>
+    <string name="transfer">Transfer</string>
+    <string name="from_name">From %1$s</string>
+    <string name="to_name">To %1$s</string>
+    <string name="waiting">Waiting…</string>
+    <string name="waiting_for">Waiting for %1$s to accept…</string>
+    <string name="receiving">Receiving…</string>
+    <string name="sending">Sending…</string>
+    <string name="message_delivered">Message delivered</string>
+    <string name="state_declined">%1$s declined</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="state_peer_cancelled">%1$s cancelled</string>
+    <string name="state_busy">%1$s is busy with another transfer</string>
+    <string name="too_many_pins">Too many wrong PINs. Try again later.</string>
+    <string name="some_failed">Some files failed</string>
+    <string name="failed_error">Failed: %1$s</string>
+    <string name="time_left">%1$s left</string>
+    <string name="took">took %1$s</string>
+    <string name="skipped">Skipped</string>
+    <string name="failed">Failed</string>
+    <string name="open_folder">Open folder</string>
+    <string name="message">Message</string>
+    <string name="sent_you_a_message">sent you a message</string>
+    <string name="open_link">Open link</string>
+    <string name="reply">Reply</string>
+    <string name="pin">PIN</string>
+    <string name="pin_body">%1$s asks for a PIN. Enter the PIN it shows.</string>
+    <string name="pin_wrong_body">Wrong PIN. Enter the PIN %1$s shows.</string>
+    <string name="open_this_address">Open this address in a browser on the other device</string>
+    <string name="connect_first">Connect to Wi-Fi or start a hotspot first</string>
+    <string name="one_item_shared">1 item shared · plain HTTP, as browsers don\'t accept this phone\'s certificate</string>
+    <string name="n_items_shared">%1$d items shared · plain HTTP, as browsers don\'t accept this phone\'s certificate</string>
+    <string name="browsers">Browsers</string>
+    <string name="no_browser">No browser yet</string>
+    <string name="can_download">Can download</string>
+    <string name="accept_automatically">Accept automatically</string>
+    <string name="accept_automatically_sub">Every browser on the network may download without asking</string>
+    <string name="stop_sharing">Stop sharing</string>
+    <string name="web_request_title">A browser wants the shared files</string>
+    <string name="channel_requests">Requests</string>
+    <string name="channel_requests_sub">Devices and browsers that want to send you files or download yours</string>
+    <string name="channel_received">Received and sent</string>
+    <string name="channel_received_sub">Messages, received files and finished transfers</string>
+    <string name="channel_service">Receiving in the background</string>
+    <string name="channel_service_sub">Shows while SendCtrl receives with its screen closed</string>
+    <string name="service_ready">Ready to receive</string>
+    <string name="service_ready_sub">Other devices can find this phone and send to it</string>
+    <string name="notif_wants_file">%1$s wants to send you a file</string>
+    <string name="notif_wants_files">%1$s wants to send you %2$d files</string>
+    <string name="notif_request_public">Incoming request</string>
+    <string name="notif_message_from">Message from %1$s</string>
+    <string name="notif_message_public">Message</string>
+    <string name="notif_received_file">Received a file from %1$s</string>
+    <string name="notif_received_files">Received %1$d files from %2$s</string>
+    <string name="notif_receive_failed">Receiving from %1$s failed</string>
+    <string name="notif_sent">Sent to %1$s</string>
+    <string name="notif_send_failed">Sending to %1$s failed</string>
+    <string name="share_target_label">SendCtrl</string>
+    <string name="receive_files">Receive files</string>
+    <string name="receive_files_sub">Other devices can find this phone and send to it</string>
+    <string name="require_pin">Require PIN</string>
+    <string name="require_pin_sub">Senders must enter a PIN you choose</string>
+    <string name="receive_pin">Receive PIN</string>
+    <string name="receive_pin_body">Devices that send to you must enter this PIN first. Use letters or digits.</string>
+    <string name="pin_save_failed">Couldn\'t save the PIN. Try again.</string>
+    <string name="back_to_downloads">Back to Downloads/SendCtrl</string>
+    <string name="save_to_history">Save to history</string>
+    <string name="save_to_history_sub">Keep a list of what you received</string>
+    <string name="verify_checksums">Verify checksums</string>
+    <string name="verify_checksums_sub">Check each file against the SHA-256 the sender gives</string>
+    <string name="auto_finish">Auto finish</string>
+    <string name="auto_finish_sub">Close the progress screen when everything has arrived</string>
+    <string name="create_checksums">Create checksums</string>
+    <string name="create_checksums_sub">Send the SHA-256 of each file so the receiver can check it. Takes a moment for big files</string>
+    <string name="network">Network</string>
+    <string name="network_footer">Changes to the port, encryption and multicast address restart receiving.</string>
+    <string name="device_name">Device name</string>
+    <string name="device_model">Device model</string>
+    <string name="device_type">Device type</string>
+    <string name="type_mobile">Mobile</string>
+    <string name="type_desktop">Desktop</string>
+    <string name="type_web">Web</string>
+    <string name="type_headless">Headless</string>
+    <string name="type_server">Server</string>
+    <string name="encryption">Encryption</string>
+    <string name="encryption_sub">HTTPS with this phone\'s own certificate. Every LocalSend app has it on</string>
+    <string name="encryption_off_toast">Without encryption, files travel readable by anyone on the network</string>
+    <string name="multicast_address">Multicast address</string>
+    <string name="multicast_hint">Use a multicast address such as 224.0.0.167</string>
+    <string name="port_range">Use a port from 1024 to 65535</string>
+    <string name="discovery_timeout">Discovery timeout</string>
+    <string name="background">Background</string>
+    <string name="run_in_background">Run in the background</string>
+    <string name="run_in_background_sub">Keep receiving with SendCtrl closed, also after a restart. Requests show as notifications with Accept and Decline. When off, SendCtrl only receives while it\'s open</string>
+    <string name="share_menu">Show in the share menu</string>
+    <string name="share_menu_sub">Other apps can send files and text with SendCtrl</string>
+    <string name="stop_sendctrl">Stop SendCtrl</string>
+    <string name="stop_sendctrl_sub">Until you open it again</string>
+    <string name="about">About</string>
+    <string name="about_localsend">SendCtrl speaks the LocalSend protocol (v2.2, and v1 for old apps), so it works with the official LocalSend apps on Android, iOS, Windows, macOS and Linux. It is not made by or affiliated with the LocalSend project.</string>
+    <string name="version">Version</string>
+    <string name="device_id">Device ID</string>
+    <string name="identity_unsaved">The device ID isn\'t saved</string>
+    <string name="identity_unsaved_sub">This phone gets a new device ID every time SendCtrl starts, so favourites on other devices won\'t recognise it.</string>
+</resources>

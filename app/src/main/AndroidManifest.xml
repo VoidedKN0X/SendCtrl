@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- LocalSend on your own network: the HTTPS server other devices send to, sending to them, and multicast
+         discovery. Nothing reaches the internet: SendCtrl only talks to addresses on the networks the phone is on. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Notices when Wi-Fi or a hotspot comes and goes, to announce this phone again and show its address. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- The Wi-Fi multicast lock, held only while the Send tab is open (discovering): without it many phones drop
+         other devices' announcements to save battery. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- "Run in the background" (off until you turn it on), and a transfer that's still running when you leave
+         SendCtrl: a foreground service of the connected-device type, with its notification. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Requests with Accept and Decline, messages and received files while SendCtrl isn't on screen (asked when you
+         turn "Run in the background" on). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- "Run in the background" starts receiving again after the phone restarts (as Linux starts it at login). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Fingerprint unlock for the app lock: lets SendCtrl ask Android for its own fingerprint prompt and check
+         whether the phone has a strong fingerprint sensor. Without it the fingerprint option never shows. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- Hides other apps' floating windows over the lock and PIN screens and confirmations only.
+         Install-time permission, no prompt. -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+
+    <!-- intentMatchingFlags (Android 16+): other apps can only start SendCtrl with an intent that matches its
+         filters (the launcher, and sharing to SendCtrl). -->
+    <application
+        android:name=".SendCtrlApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:enableOnBackInvokedCallback="true"
+        android:intentMatchingFlags="enforceIntentFilter"
+        android:icon="@mipmap/ic_launcher"
+        android:localeConfig="@xml/locales_config"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SendCtrl">
+
+        <!-- requireContentUriPermissionFromCaller (Android 15+): a file shared to SendCtrl must be one the sharing
+             app can read itself, so no app can make SendCtrl send something it isn't allowed to see. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|density|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:requireContentUriPermissionFromCaller="read"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Send with SendCtrl" in other apps' share menus: files and text. Turned off with Settings > Background >
+             "Show in the share menu". -->
+        <activity-alias
+            android:name=".ShareTarget"
+            android:exported="true"
+            android:label="@string/share_target_label"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Receiving with SendCtrl closed: only while "Run in the background" is on, or a transfer runs. Never exported. -->
+        <service
+            android:name=".service.ReceiveService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Accept and Decline on SendCtrl's own notifications: only SendCtrl's notifications send these. -->
+        <receiver
+            android:name=".service.ActionReceiver"
+            android:exported="false" />
+
+        <!-- After a restart: starts receiving again, but only with "Run in the background" on. -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- No downloadable emoji font: don't let androidx.emoji2 look one up from a font provider
+             at start-up. Emoji are drawn with the phone's own emoji font instead. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>
