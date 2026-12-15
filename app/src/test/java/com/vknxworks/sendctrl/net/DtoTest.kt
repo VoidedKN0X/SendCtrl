@@ -126,6 +126,22 @@ class DtoTest {
     }
 
     @Test
+    fun cellularInterfacesAreLeftOut() {
+        for (n in listOf("wlan0", "wlan1", "ap0", "swlan0", "eth0", "usb0", "rndis0", "enp3s0", "va")) assertTrue(n, Ifaces.usable(n))
+        for (n in listOf("rmnet_data0", "rmnet0", "qmapmux0.0", "qmapmux0.1", "wwan0", "ccmni1", "v4-rmnet_data0", "dummy0")) assertFalse(n, Ifaces.usable(n))
+    }
+
+    @Test
+    fun subnets() {
+        val a = java.net.InetAddress.getByName("10.77.0.1")
+        assertTrue(com.vknxworks.sendctrl.data.sameSubnet(a, 24, java.net.InetAddress.getByName("10.77.0.200")))
+        assertFalse(com.vknxworks.sendctrl.data.sameSubnet(a, 24, java.net.InetAddress.getByName("10.77.1.2")))
+        assertTrue(com.vknxworks.sendctrl.data.sameSubnet(a, 16, java.net.InetAddress.getByName("10.77.1.2")))
+        assertTrue(com.vknxworks.sendctrl.data.sameSubnet(java.net.InetAddress.getByName("172.16.42.1"), 20, java.net.InetAddress.getByName("172.16.47.9")))
+        assertFalse(com.vknxworks.sendctrl.data.sameSubnet(a, 24, java.net.InetAddress.getByName("fe80::1")))
+    }
+
+    @Test
     fun textItems() {
         val short = Item.text("hi")
         assertEquals("hi", short.preview)

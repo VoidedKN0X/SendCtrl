@@ -4,6 +4,15 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.1 (2026-12-15)
+
+### Fixed
+- **Nearby devices show up by themselves again.** Multicast discovery never started (its socket asked for an invalid port), so devices were only found with Scan or by address. SendCtrl now announces itself and hears other devices' announcements, and they register with it, as in the official LocalSend apps.
+- The Wi-Fi multicast lock is now held while SendCtrl listens (open, with Run in the background, or during a transfer), not only while the Send tab is open, so other devices' announcements reach the phone.
+- With a VPN on, LocalSend traffic to devices on your Wi-Fi goes over the Wi-Fi instead of into the VPN.
+- Cellular data interfaces (such as qmapmux) are no longer used for discovery or listed as addresses.
+- SendCtrl announces itself again whenever it comes back on screen, and the Receive tab says so when multicast isn't working.
+
 ## v0.1.0 (2026-12-15)
 
 The first Android version of SendCtrl, the Ctrl series' LocalSend-compatible file sharing app (until now only on Linux phones).

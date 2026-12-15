@@ -95,15 +95,18 @@ object Ifaces {
     /** IPv4 addresses of interfaces that are up, without cellular data. Loopback only when [loopback]. */
     fun ipv4(loopback: Boolean): List<Iface> = runCatching {
         NetworkInterface.getNetworkInterfaces()?.toList().orEmpty().filter { ni ->
-            runCatching { ni.isUp }.getOrDefault(false) && ni.isLoopback == loopback &&
-                // Cellular data (rmnet, wwan, ccmni) is no place for LocalSend.
-                listOf("rmnet", "wwan", "ccmni", "qmimux", "dummy").none { ni.name.startsWith(it) }
+            runCatching { ni.isUp }.getOrDefault(false) && ni.isLoopback == loopback && (loopback || usable(ni.name))
         }.flatMap { ni ->
             ni.interfaceAddresses.filter { it.address is Inet4Address }
                 .filter { !loopback || it.address.hostAddress == "127.0.0.1" }
                 .map { Iface(ni.name, it.address.hostAddress ?: "", it.networkPrefixLength.toInt()) }
         }.sortedWith(compareBy({ !it.name.startsWith("wlan") }, { it.name }))
     }.getOrDefault(emptyList())
+
+    /** Cellular data (rmnet, qmapmux, wwan, ccmni, …) is no place for LocalSend; Wi-Fi, hotspot, Ethernet and USB are. */
+    private val cellular = listOf("rmnet", "qmapmux", "qmimux", "wwan", "ccmni", "ipa", "dummy", "v4-rmnet", "clat")
+
+    fun usable(name: String): Boolean = cellular.none { name.startsWith(it) }
 
     /** The addresses to try in a subnet scan of [iface]: its /24 (as LocalSend does), without itself. */
     fun scanTargets(iface: Iface): List<String> {

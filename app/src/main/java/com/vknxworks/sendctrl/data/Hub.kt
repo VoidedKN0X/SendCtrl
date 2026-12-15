@@ -4,6 +4,9 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.LinkProperties
 import android.net.Network
+import android.net.NetworkCapabilities
+import com.vknxworks.sendctrl.net.NetHooks
+import java.net.InetAddress
 import android.net.wifi.WifiManager
 import com.vknxworks.sendctrl.data.settings.AppSettings
 import com.vknxworks.sendctrl.data.settings.SettingsRepository
@@ -173,6 +176,8 @@ class Hub(
         val e = engine ?: return
         val bg = settings.settings.value.background
         val wanted = foreground || bg || active || _sharing.value
+        // Listening includes hearing other devices' announcements, which many phones' Wi-Fi drops without the lock.
+        holdMulticast(wanted)
         if (wanted) e.start() else e.shutdown()
         if (bg || active) ReceiveService.start(context) else ReceiveService.stop(context)
     }
@@ -184,6 +189,8 @@ class Hub(
             refreshAddresses()
         }
         update()
+        // Coming back on screen: tell the others again, as LocalSend does when its page opens.
+        if (on) engine?.announce()
     }
 
     // ---------- Events ----------
@@ -290,7 +297,6 @@ class Hub(
 
     fun refresh() {
         _devices.value = emptyList()
-        holdMulticast(true)
         engine?.refresh()
     }
 
@@ -319,13 +325,15 @@ class Hub(
 
     /** Stop SendCtrl: no receiving until it's opened again. */
     fun stopAll() {
+        holdMulticast(false)
         engine?.shutdown()
         ReceiveService.stop(context)
     }
 
     /**
-     * The Wi-Fi multicast lock, only while discovering (the Send tab is open): without it many phones drop
-     * multicast to save battery, so other devices' announcements wouldn't arrive.
+     * The Wi-Fi multicast lock, held while SendCtrl listens (on screen, with "Run in the background", during a
+     * transfer): without it many phones drop multicast to save battery, so other devices' announcements wouldn't
+     * arrive and they'd only find each other by scanning. Released when SendCtrl stops listening.
      */
     fun holdMulticast(on: Boolean) {
         synchronized(this) {
@@ -345,7 +353,31 @@ class Hub(
         _addresses.value = Ifaces.ipv4(false).map { it.addr }.distinct()
     }
 
+    /**
+     * With a VPN as the default network, Android would send LocalSend's packets into the VPN: sockets to devices on
+     * the local network are put on the Wi-Fi (or Ethernet) network they're on instead. Without a VPN nothing changes.
+     */
+    private fun lanNetwork(addr: InetAddress?): Network? {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return null
+        val active = cm.activeNetwork ?: return null
+        if (cm.getNetworkCapabilities(active)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) != true) return null
+        @Suppress("DEPRECATION")
+        val all = cm.allNetworks
+        return all.firstOrNull { n ->
+            val caps = cm.getNetworkCapabilities(n) ?: return@firstOrNull false
+            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return@firstOrNull false
+            if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && !caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) return@firstOrNull false
+            addr == null || cm.getLinkProperties(n)?.linkAddresses?.any { sameSubnet(it.address, it.prefixLength, addr) } == true
+        }
+    }
+
+    private fun installSocketHooks() {
+        NetHooks.bindSocket = { socket, addr -> lanNetwork(addr)?.let { runCatching { it.bindSocket(socket) } } }
+        NetHooks.bindDatagram = { socket -> lanNetwork(null)?.let { runCatching { it.bindSocket(socket) } } }
+    }
+
     private fun watchNetwork() {
+        installSocketHooks()
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return
         runCatching {
             cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
@@ -363,4 +395,19 @@ class Hub(
             })
         }
     }
+}
+
+/** Whether [addr] is in the network [base]/[prefix] (IPv4 or IPv6). */
+fun sameSubnet(base: InetAddress, prefix: Int, addr: InetAddress): Boolean {
+    val a = base.address
+    val b = addr.address
+    if (a.size != b.size || prefix < 0 || prefix > a.size * 8) return false
+    var bits = prefix
+    for (i in a.indices) {
+        if (bits <= 0) return true
+        val mask = if (bits >= 8) 0xFF else (0xFF shl (8 - bits)) and 0xFF
+        if ((a[i].toInt() and mask) != (b[i].toInt() and mask)) return false
+        bits -= 8
+    }
+    return true
 }

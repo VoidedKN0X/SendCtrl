@@ -17,9 +17,10 @@ import java.util.concurrent.TimeUnit
 class Multicast internal constructor(private val e: Engine) {
     private val group: InetAddress = InetAddress.getByName(e.config.group)
     private val port = e.config.multicastPort
+    // Careful: inside apply {} a bare `port` would be MulticastSocket.getPort() (-1, not connected).
     private val socket = MulticastSocket(null as java.net.SocketAddress?).apply {
         reuseAddress = true
-        bind(InetSocketAddress(port))
+        bind(InetSocketAddress(this@Multicast.port))
         timeToLive = 1
         runCatching { setOption(java.net.StandardSocketOptions.IP_MULTICAST_LOOP, true) }
     }
@@ -28,6 +29,8 @@ class Multicast internal constructor(private val e: Engine) {
 
     init {
         require(group.isMulticastAddress) { "not a multicast address" }
+        // On Android with a VPN, the socket must belong to the Wi-Fi network, or the system routes it into the VPN.
+        NetHooks.bindDatagram?.invoke(socket)
         rejoin()
         if (joined.isEmpty()) {
             socket.close()
@@ -39,7 +42,7 @@ class Multicast internal constructor(private val e: Engine) {
     private fun interfaces(): List<NetworkInterface> = runCatching {
         NetworkInterface.getNetworkInterfaces()?.toList().orEmpty().filter { ni ->
             runCatching { ni.isUp && !ni.isLoopback && ni.supportsMulticast() }.getOrDefault(false) &&
-                listOf("rmnet", "wwan", "ccmni", "qmimux", "dummy").none { ni.name.startsWith(it) } &&
+                Ifaces.usable(ni.name) &&
                 ni.inetAddresses.toList().any { it is Inet4Address }
         }
     }.getOrDefault(emptyList())

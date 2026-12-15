@@ -7,8 +7,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Notices when Wi-Fi or a hotspot comes and goes, to announce this phone again and show its address. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- The Wi-Fi multicast lock, held only while the Send tab is open (discovering): without it many phones drop
-         other devices' announcements to save battery. -->
+    <!-- The Wi-Fi multicast lock, held only while SendCtrl listens (open, "Run in the background", a transfer):
+         without it many phones drop other devices' announcements to save battery. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <!-- "Run in the background" (off until you turn it on), and a transfer that's still running when you leave

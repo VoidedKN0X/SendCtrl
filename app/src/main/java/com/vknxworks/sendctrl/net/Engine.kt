@@ -39,6 +39,9 @@ class Engine(
         private set
     @Volatile var multicastOk = false
         private set
+    /** Why multicast isn't working, when it isn't. */
+    @Volatile var multicastError: String? = null
+        private set
     /** The port actually listened on (the configured one, or a free one in tests that ask for port 0). */
     @Volatile var boundPort: Int = config.port
         private set
@@ -98,6 +101,7 @@ class Engine(
             announce()
         } catch (e: Exception) {
             multicastOk = false
+            multicastError = e.toString()
             emit(Event.Multicast(false))
         }
     }

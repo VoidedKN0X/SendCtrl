@@ -192,7 +192,7 @@ fun itemTitle(i: Item, max: Int = 60): String =
 /**
  * Send: pick files, a folder, a text or the clipboard, then tap a nearby device (or tick several in "Multiple", or
  * share by link). Refresh announces this phone again; Scan asks every address of the network (only when you tap
- * it); + adds a device by its address. The Wi-Fi multicast lock is held only while this screen is open.
+ * it); + adds a device by its address.
  */
 @Composable
 fun SendScreen() {
@@ -208,21 +208,14 @@ fun SendScreen() {
     val pickers = rememberPickers()
     var adding by remember { mutableStateOf(false) }
 
-    // Discovering: hold the multicast lock and announce while this tab is on screen.
+    // Discovering: announce whenever this tab comes on screen (the others answer by registering with us).
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val obs = LifecycleEventObserver { _, ev ->
-            when (ev) {
-                Lifecycle.Event.ON_RESUME -> { hub.holdMulticast(true); c.appScope.launch { hub.engine().announce() } }
-                Lifecycle.Event.ON_PAUSE -> hub.holdMulticast(false)
-                else -> {}
-            }
+            if (ev == Lifecycle.Event.ON_RESUME) c.appScope.launch { hub.engine().announce() }
         }
         lifecycle.addObserver(obs)
-        onDispose {
-            lifecycle.removeObserver(obs)
-            hub.holdMulticast(false)
-        }
+        onDispose { lifecycle.removeObserver(obs) }
     }
 
     Column(Modifier.fillMaxSize()) {

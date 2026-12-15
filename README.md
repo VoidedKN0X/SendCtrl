@@ -101,7 +101,7 @@ Settings and About are behind your profile picture at the top right of every tab
 | --- | --- |
 | Full network access | Talking LocalSend with devices on your own network: the HTTPS server others send to, sending to them, and discovery. SendCtrl never contacts anything on the internet. |
 | View network connections | Noticing when Wi-Fi or a hotspot comes and goes, to announce this phone again and show its address. |
-| Allow Wi-Fi multicast reception | The multicast lock, held only while the Send tab is open: many phones drop other devices' announcements otherwise. |
+| Allow Wi-Fi multicast reception | The multicast lock, held only while SendCtrl listens (open, with **Run in the background**, or during a transfer): many phones drop other devices' announcements otherwise. Released when SendCtrl stops. |
 | Run foreground service (connected device) | Receiving with SendCtrl closed, only with **Run in the background** on, and finishing a transfer that still runs when you leave the app. A notification says so while it runs. |
 | Show notifications | Requests with Accept and Decline, messages and received files while SendCtrl isn't on screen. Asked when you turn **Run in the background** on. |
 | Run at startup | With **Run in the background** on, receiving starts again after the phone restarts. Does nothing otherwise. |
@@ -162,7 +162,7 @@ You need [Android Studio](https://developer.android.com/studio), or JDK 17 and t
    On Windows, use `gradlew.bat assembleDebug`.
 3. The APK is in `app/build/outputs/apk/debug/`. Copy it to your phone and install it.
 
-The protocol tests run two SendCtrl engines against each other on 127.0.0.1. With `SENDCTRL_LINUX_PEER=<sendctrl built with --features testhooks>` they also check against SendCtrl for Linux (a separate Rust implementation).
+The protocol tests run two SendCtrl engines against each other on 127.0.0.1. With `SENDCTRL_LINUX_PEER=<sendctrl built with --features testhooks>` they also check against SendCtrl for Linux (a separate Rust implementation). `scripts/netns-discovery.sh` checks real multicast discovery against SendCtrl for Linux and the official LocalSend CLI (`LOCALSEND_CLI=…`) in two private network namespaces joined by a virtual cable (no root needed, nothing reaches a real network).
 
 **Dependency verification.** Every library and build plugin download is checked against the sha256 checksums in `gradle/verification-metadata.xml`, and the build fails on any mismatch. When you change a dependency, a plugin or the Gradle version, run the **Dependency verification metadata** workflow (Actions tab, *Run workflow*), check the diff of the file it prints and commit it in the same push.
 

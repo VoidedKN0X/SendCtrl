@@ -87,7 +87,7 @@ fun ReceiveScreen() {
                     val hint = when {
                         server.error != null -> stringResource(R.string.listen_failed, port.takeIf { it > 0 } ?: settings.port, server.error ?: "")
                         !settings.receive -> stringResource(R.string.receiving_off)
-                        !server.multicast && addresses.isEmpty() -> stringResource(R.string.no_network_hint)
+                        !server.multicast -> stringResource(R.string.no_network_hint)
                         else -> stringResource(R.string.receive_hint)
                     }
                     Text(hint, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, textAlign = TextAlign.Center)

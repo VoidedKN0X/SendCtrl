@@ -418,6 +418,26 @@ class EngineTest {
         assertEquals(false, answered?.announcement)
     }
 
+    /**
+     * The multicast socket binds the configured port and joins the group (0.1.0 bound port -1 by mistake, so
+     * multicast never started and devices were only found by scanning). Without any multicast-capable network on
+     * the machine, the only acceptable failure is "no network".
+     */
+    @Test
+    fun multicastStartsOnTheConfiguredPort() {
+        val port = java.net.ServerSocket(0).use { it.localPort }
+        val a = peer("Alpha") { it.copy(loopbackOnly = false, multicastPort = port) }
+        val end = System.currentTimeMillis() + 10_000
+        while (!a.engine.multicastOk && a.engine.multicastError == null && System.currentTimeMillis() < end) Thread.sleep(50)
+        val err = a.engine.multicastError
+        assertTrue("multicast: $err", a.engine.multicastOk || err!!.contains("no network for multicast"))
+        if (a.engine.multicastOk) {
+            // Something else can't take the port: it's ours.
+            val udp = runCatching { java.net.DatagramSocket(port).close() }
+            assertTrue(udp.isFailure)
+        }
+    }
+
     @Test
     fun scanFindsThePeer() {
         val a = peer("Alpha")

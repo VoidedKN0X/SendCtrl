@@ -381,7 +381,10 @@ class HttpCall(
         socket = s
         try {
             if (cancelled) throw HttpException("cancelled")
-            s.connect(InetSocketAddress(InetAddress.getByName(host), port), connectTimeoutMs)
+            val addr = InetAddress.getByName(host)
+            // On Android with a VPN, a LAN device is reached through the network it's on, not through the VPN.
+            NetHooks.bindSocket?.invoke(s, addr)
+            s.connect(InetSocketAddress(addr, port), connectTimeoutMs)
             s.tcpNoDelay = true
             s.soTimeout = readTimeoutMs
             var fp: String? = null
@@ -444,4 +447,10 @@ class HttpCall(
         /** Whether [e] means the other device couldn't be reached at all (as opposed to dropping mid-way). */
         fun isConnectFailure(e: Throwable): Boolean = generateSequence(e) { it.cause }.any { it is java.net.ConnectException || it is java.net.NoRouteToHostException }
     }
+}
+
+/** What the platform does to sockets before they're used (Android: put them on the LAN network when a VPN is on). */
+object NetHooks {
+    @Volatile var bindSocket: ((Socket, InetAddress) -> Unit)? = null
+    @Volatile var bindDatagram: ((java.net.DatagramSocket) -> Unit)? = null
 }
