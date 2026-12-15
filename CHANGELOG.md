@@ -4,6 +4,17 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.2 (2026-12-15)
+
+### Changed
+- The **bottom bar** sits lower, closer to the bottom edge, like the other Ctrl apps.
+
+### Fixed
+- A file shared to SendCtrl or a notification tapped after Android had closed SendCtrl in the background is no longer ignored.
+- **Back** tapped twice quickly could close the main screen too and leave an empty screen.
+- **Phone on its side:** screens keep clear of the navigation buttons and the camera cutout at the left or right edge.
+- **Large text:** the bottom bar shows the selected tab's name only when it fits whole; a switch's explanation in Settings is never cut short; empty screens keep clear of the bar.
+
 ## v0.1.1 (2026-12-15)
 
 ### Fixed
