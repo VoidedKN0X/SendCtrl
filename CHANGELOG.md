@@ -4,6 +4,19 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.3 (2026-12-16)
+
+### Security
+- **A PIN is offered once.** The Receive tab asks one time whether to protect receiving with a PIN ("Set a PIN" or "Not now"); this also shows once after updating if you have no PIN. Settings > Require PIN does the same later.
+- New switch **Visible only while Receive is open** (Settings, off by default): other devices find and reach this phone only while SendCtrl shows its Receive tab, or while something is coming in. Receiving in the background needs it off.
+- The PIN screens are always kept out of screenshots, recordings and casting.
+- Text SendCtrl copies is marked sensitive, so Android shows no preview of it.
+- The keyboard is asked not to learn from what you type in SendCtrl. Words it already knows are still suggested.
+- Releases are signed with APK Signature Scheme v3 as well as v2, with the same key: updates install as before.
+
+### Fixed
+- Single-line texts end in an ellipsis or shrink instead of being cut off.
+
 ## v0.1.2 (2026-12-15)
 
 ### Changed

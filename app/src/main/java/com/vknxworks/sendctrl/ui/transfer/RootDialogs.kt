@@ -28,6 +28,7 @@ import com.vknxworks.sendctrl.ui.theme.CtrlColors
 /** A PIN typed into a dialog (the receiver's PIN when sending, your own receive PIN in Settings). */
 @Composable
 fun PinDialog(title: String, body: String, confirm: String, onDismiss: () -> Unit, onDone: (String) -> Unit) {
+    com.vknxworks.sendctrl.ui.lock.SecretScreen()
     var pin by remember { mutableStateOf("") }
     CtrlAlertDialog(
         onDismissRequest = onDismiss,

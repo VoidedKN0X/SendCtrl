@@ -97,7 +97,7 @@ fun toast(context: Context, text: String) = Toast.makeText(context, text, Toast.
 fun toast(context: Context, id: Int) = Toast.makeText(context, id, Toast.LENGTH_SHORT).show()
 
 fun copy(context: Context, text: String) {
-    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("SendCtrl", text))
+    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("SendCtrl", text).apply { description.extras = android.os.PersistableBundle().apply { putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true) } })
     toast(context, R.string.copied)
 }
 
@@ -180,7 +180,7 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, modifier: Modifie
                     .clickable { onPick(key) },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 8.dp))
+                Text(label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = MaterialTheme.typography.labelLarge.fontSize * 0.6f, maxFontSize = MaterialTheme.typography.labelLarge.fontSize, stepSize = androidx.compose.ui.unit.TextUnit(1f, androidx.compose.ui.unit.TextUnitType.Sp)), modifier = Modifier.padding(horizontal = 8.dp))
             }
         }
     }

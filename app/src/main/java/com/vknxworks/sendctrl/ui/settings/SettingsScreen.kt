@@ -165,6 +165,7 @@ private fun ReceiveGroup(settings: AppSettings, set: ((AppSettings) -> AppSettin
     }
     Group(stringResource(R.string.receive)) {
         GroupSwitch(stringResource(R.string.receive_files), stringResource(R.string.receive_files_sub), checked = settings.receive, icon = Icons.Outlined.WifiTethering) { on -> set { it.copy(receive = on) } }
+        GroupSwitch(stringResource(R.string.visible_receive_only), stringResource(R.string.visible_receive_only_sub), checked = settings.visibleOnReceiveOnly, icon = Icons.Outlined.VisibilityOff) { on -> set { it.copy(visibleOnReceiveOnly = on) } }
         GroupChoice(
             stringResource(R.string.quick_save),
             listOf(QuickSave.OFF to stringResource(R.string.off), QuickSave.FAVORITES to stringResource(R.string.from_favourites), QuickSave.ON to stringResource(R.string.on)),

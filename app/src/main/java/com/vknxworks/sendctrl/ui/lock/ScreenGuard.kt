@@ -7,6 +7,8 @@ import android.view.View
 import android.view.Window
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
 import java.util.WeakHashMap
@@ -75,4 +77,21 @@ private tailrec fun Context.guardActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.guardActivity()
     else -> null
+}
+
+/**
+ * Screens that take or show a secret (a password, token, API key or PIN) are never in screenshots, screen
+ * recordings or casts, whatever "Hide in screenshots" says: MainActivity keeps FLAG_SECURE on while one is open.
+ */
+object SecretScreens {
+    var showing by androidx.compose.runtime.mutableIntStateOf(0)
+}
+
+/** Put this in a screen (or dialog) that takes or shows a secret: see [SecretScreens]. */
+@Composable
+fun SecretScreen() {
+    DisposableEffect(Unit) {
+        SecretScreens.showing++
+        onDispose { SecretScreens.showing-- }
+    }
 }

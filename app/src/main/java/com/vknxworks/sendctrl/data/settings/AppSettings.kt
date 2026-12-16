@@ -78,6 +78,13 @@ data class AppSettings(
     // Receive
     /** The server is on: others can find you and send to you. */
     val receive: Boolean = true,
+    /**
+     * "Visible only while Receive is open": others can find and reach this phone only while SendCtrl shows its
+     * Receive tab (and while something is being received). Off: whenever SendCtrl runs.
+     */
+    val visibleOnReceiveOnly: Boolean = false,
+    /** The first-start offer to protect receiving with a PIN was shown (never in a backup). */
+    val pinOffered: Boolean = false,
     val quickSave: QuickSave = QuickSave.OFF,
     /** Senders must give the receive PIN (kept encrypted, see `Secrets`). */
     val requirePin: Boolean = false,
@@ -125,6 +132,8 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val group = stringPreferencesKey("multicast_group")
         val timeout = longPreferencesKey("discovery_timeout_ms")
         val receive = booleanPreferencesKey("receive")
+        val visibleOnReceiveOnly = booleanPreferencesKey("visible_on_receive_only")
+        val pinOffered = booleanPreferencesKey("pin_offered")
         val quickSave = stringPreferencesKey("quick_save")
         val requirePin = booleanPreferencesKey("require_pin")
         val destination = stringPreferencesKey("destination")
@@ -186,6 +195,8 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         multicastGroup = this[K.group] ?: DEFAULT_GROUP,
         discoveryTimeoutMs = this[K.timeout]?.takeIf { it in DISCOVERY_TIMEOUTS } ?: 500L,
         receive = this[K.receive] ?: true,
+        visibleOnReceiveOnly = this[K.visibleOnReceiveOnly] ?: false,
+        pinOffered = this[K.pinOffered] ?: false,
         quickSave = QuickSave.parse(this[K.quickSave]),
         requirePin = this[K.requirePin] ?: false,
         destination = this[K.destination] ?: "",
@@ -220,6 +231,8 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.group] = s.multicastGroup
                 p[K.timeout] = s.discoveryTimeoutMs
                 p[K.receive] = s.receive
+                p[K.visibleOnReceiveOnly] = s.visibleOnReceiveOnly
+                p[K.pinOffered] = s.pinOffered
                 p[K.quickSave] = s.quickSave.key
                 p[K.requirePin] = s.requirePin
                 p[K.destination] = s.destination

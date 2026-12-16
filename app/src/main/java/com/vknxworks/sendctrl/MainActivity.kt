@@ -134,7 +134,7 @@ class MainActivity : ComponentActivity() {
             SideEffect { if (loaded) firstFrame.ready = true }
             // "Hide in screenshots": FLAG_SECURE (also blanks the Recents preview). Always on, whatever the
             // switch says, while the lock screen or a PIN screen shows.
-            val secure = !loaded || settings.hideScreenshots || lockCovering(c.vault)
+            val secure = !loaded || settings.hideScreenshots || lockCovering(c.vault) || com.vknxworks.sendctrl.ui.lock.SecretScreens.showing > 0
             // "Hide in recent apps": a blank Recents card; screenshots still work. Always with the app lock on,
             // so Recents never shows what's behind the lock.
             val blankRecents = settings.hideRecents || c.vault.enabled

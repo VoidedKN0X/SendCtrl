@@ -303,4 +303,10 @@
     <string name="device_id">ID de l\'appareil</string>
     <string name="identity_unsaved">L\'identifiant de l\'appareil n\'est pas enregistré</string>
     <string name="identity_unsaved_sub">Ce téléphone reçoit un nouvel ID à chaque démarrage de SendCtrl : les favoris des autres appareils ne le reconnaîtront pas.</string>
+    <string name="visible_receive_only">Visible seulement quand Recevoir est ouvert</string>
+    <string name="visible_receive_only_sub">Les autres appareils ne trouvent et n\'atteignent ce téléphone que lorsque SendCtrl affiche l\'onglet Recevoir, ou qu\'une réception est en cours. La réception en arrière-plan nécessite de désactiver ceci</string>
+    <string name="pin_offer_title">Protéger la réception par un code PIN ?</string>
+    <string name="pin_offer_body">Tout appareil du même réseau peut demander à vous envoyer des fichiers. Avec un code PIN, seules les personnes à qui vous l\'avez donné le peuvent : elles le saisissent une fois avant l\'envoi. Les applications LocalSend officielles le demandent aussi.</string>
+    <string name="pin_offer_set">Définir un code PIN</string>
+    <string name="pin_offer_later">Pas maintenant</string>
 </resources>

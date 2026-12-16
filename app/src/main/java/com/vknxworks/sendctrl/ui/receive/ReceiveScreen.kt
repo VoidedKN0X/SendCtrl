@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +66,33 @@ fun ReceiveScreen() {
     val port by c.hub.port.collectAsStateWithLifecycle()
     val history by c.history.entries.collectAsStateWithLifecycle()
     val ready = server.running && settings.receive
+    // "Visible only while Receive is open" (Settings): the hub knows when this tab is on screen.
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        c.hub.receiveOpen.value = true
+        onPauseOrDispose { c.hub.receiveOpen.value = false }
+    }
+    // First start: offer to protect receiving with a PIN (once; Settings > Require PIN does the same later).
+    var askPin by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val loaded by c.settings.loaded.collectAsStateWithLifecycle()
+    if (loaded && !settings.pinOffered && !settings.requirePin && !askPin) {
+        com.vknxworks.sendctrl.ui.components.CtrlAlertDialog(
+            onDismissRequest = { c.appScope.launch { c.settings.update { it.copy(pinOffered = true) } } },
+            title = { androidx.compose.material3.Text(stringResource(R.string.pin_offer_title), style = androidx.compose.material3.MaterialTheme.typography.titleLarge) },
+            text = { androidx.compose.material3.Text(stringResource(R.string.pin_offer_body)) },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { askPin = true }) { androidx.compose.material3.Text(stringResource(R.string.pin_offer_set)) } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { c.appScope.launch { c.settings.update { it.copy(pinOffered = true) } } }) { androidx.compose.material3.Text(stringResource(R.string.pin_offer_later), color = com.vknxworks.sendctrl.ui.theme.CtrlColors.Text) } },
+        )
+    }
+    if (askPin) {
+        com.vknxworks.sendctrl.ui.transfer.PinDialog(stringResource(R.string.receive_pin), stringResource(R.string.receive_pin_body), stringResource(R.string.save), onDismiss = { askPin = false; c.appScope.launch { c.settings.update { it.copy(pinOffered = true) } } }) { pin ->
+            askPin = false
+            c.appScope.launch {
+                val ok = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.secrets.setReceivePin(pin) }
+                c.settings.update { it.copy(pinOffered = true, requirePin = ok || it.requirePin) }
+                if (ok) c.hub.pinChanged()
+            }
+        }
+    }
 
     Column(Modifier.fillMaxSize()) {
         TabTitle(stringResource(R.string.tab_receive), Modifier.statusBarsPadding()) {

@@ -20,7 +20,8 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 - **Folders** arrive with their folder structure; a name that's taken gets " (1)", " (2)", …
 - **Progress** with percentage, speed, time left and every file's state; cancel at any time
 - **Receive history:** open a file, show it in its folder, copy a message, delete the entry (and the file if you want), clear the history. Stored encrypted
-- **PIN protection:** senders must enter a PIN you choose (3 wrong tries per device, then refused)
+- **PIN protection:** senders must enter a PIN you choose (3 wrong tries per device, then refused); offered when you first open SendCtrl
+- **Visible only while Receive is open** (optional): other devices find and reach the phone only while the Receive tab is on screen or something is coming in
 - **SHA-256 checksums** from the sender are checked (protocol 2.2)
 - Files go to **Downloads/SendCtrl** (no storage permission needed), or any folder you pick
 - **Run in the background** (optional): SendCtrl keeps receiving with its screen closed, also after a restart; requests show as notifications with **Accept** and **Decline**, received files and messages as notifications too

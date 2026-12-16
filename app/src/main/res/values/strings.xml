@@ -332,4 +332,10 @@
     <string name="device_id">Device ID</string>
     <string name="identity_unsaved">The device ID isn\'t saved</string>
     <string name="identity_unsaved_sub">This phone gets a new device ID every time SendCtrl starts, so favourites on other devices won\'t recognise it.</string>
+    <string name="visible_receive_only">Visible only while Receive is open</string>
+    <string name="visible_receive_only_sub">Other devices find and reach this phone only while SendCtrl shows its Receive tab, or something is coming in. Receiving in the background needs this off</string>
+    <string name="pin_offer_title">Protect receiving with a PIN?</string>
+    <string name="pin_offer_body">Any device on the same network can ask to send you files. With a PIN, only people you gave it to can: they type it once before sending. The official LocalSend apps ask for it too.</string>
+    <string name="pin_offer_set">Set a PIN</string>
+    <string name="pin_offer_later">Not now</string>
 </resources>

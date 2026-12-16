@@ -303,4 +303,10 @@
     <string name="device_id">Geräte-ID</string>
     <string name="identity_unsaved">Die Geräte-ID ist nicht gespeichert</string>
     <string name="identity_unsaved_sub">Dieses Telefon bekommt bei jedem Start von SendCtrl eine neue Geräte-ID, daher erkennen Favoriten auf anderen Geräten es nicht.</string>
+    <string name="visible_receive_only">Nur sichtbar, solange Empfangen offen ist</string>
+    <string name="visible_receive_only_sub">Andere Geräte finden und erreichen dieses Telefon nur, solange SendCtrl den Tab Empfangen zeigt oder gerade etwas ankommt. Für den Empfang im Hintergrund muss das aus sein</string>
+    <string name="pin_offer_title">Empfang mit einer PIN schützen?</string>
+    <string name="pin_offer_body">Jedes Gerät im selben Netz kann anfragen, dir Dateien zu senden. Mit einer PIN können das nur Leute, denen du sie gegeben hast: Sie geben sie einmal vor dem Senden ein. Die offiziellen LocalSend-Apps fragen ebenfalls danach.</string>
+    <string name="pin_offer_set">PIN festlegen</string>
+    <string name="pin_offer_later">Nicht jetzt</string>
 </resources>

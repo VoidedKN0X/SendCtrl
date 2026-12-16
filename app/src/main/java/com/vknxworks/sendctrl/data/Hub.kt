@@ -122,7 +122,7 @@ class Hub(
                 refreshAddresses()
                 watchNetwork()
                 scope.launch {
-                    settings.settings.map { config(it) }.distinctUntilChanged().collect { c ->
+                    kotlinx.coroutines.flow.combine(settings.settings, receiveOpen, _requests, _transfers) { st, _, _, _ -> config(st) }.distinctUntilChanged().collect { c ->
                         e.setConfig(c)
                         _port.value = c.port
                         _fingerprint.value = e.fingerprint
@@ -156,9 +156,16 @@ class Hub(
             createChecksums = s.createChecksums,
             saveHistory = s.saveHistory,
             timeoutMs = s.discoveryTimeoutMs,
-            receive = s.receive,
+            // "Visible only while Receive is open": the server and the answers to announcements stop while the
+            // Receive tab isn't on screen, unless something is coming in or waiting for your answer.
+            receive = s.receive && (!s.visibleOnReceiveOnly || receiveOpen.value || busyReceiving()),
         )
     }
+
+    /** The Receive tab is on screen (set by it). */
+    val receiveOpen = MutableStateFlow(false)
+
+    private fun busyReceiving(): Boolean = _requests.value.isNotEmpty() || _transfers.value.values.any { it.incoming && !it.state.ended }
 
     /** The receive PIN changed: tell the engine. */
     fun pinChanged() {

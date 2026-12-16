@@ -299,4 +299,10 @@
     <string name="device_id">Apparaat-ID</string>
     <string name="identity_unsaved">De apparaat-ID is niet opgeslagen</string>
     <string name="identity_unsaved_sub">Deze telefoon krijgt bij elke start van SendCtrl een nieuwe apparaat-ID, dus favorieten op andere apparaten herkennen hem niet.</string>
+    <string name="visible_receive_only">Alleen zichtbaar als Ontvangen open is</string>
+    <string name="visible_receive_only_sub">Andere apparaten vinden en bereiken deze telefoon alleen terwijl SendCtrl het tabblad Ontvangen toont, of er iets binnenkomt. Voor ontvangen op de achtergrond moet dit uit staan</string>
+    <string name="pin_offer_title">Ontvangen beveiligen met een pincode?</string>
+    <string name="pin_offer_body">Elk apparaat op hetzelfde netwerk kan vragen om je bestanden te sturen. Met een pincode kunnen alleen mensen aan wie je die gaf dat: ze typen hem één keer voor het versturen. De officiële LocalSend-apps vragen er ook om.</string>
+    <string name="pin_offer_set">Pincode instellen</string>
+    <string name="pin_offer_later">Niet nu</string>
 </resources>
