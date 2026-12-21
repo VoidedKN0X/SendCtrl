@@ -69,15 +69,6 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 
 If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X/SendCtrl` in Obtainium by hand.
 
-## Getting started
-
-- **Receive:** open SendCtrl on this phone and LocalSend (or SendCtrl) on the other device, on the same network. This phone shows up there by its name; send from there and accept here. Quick save decides whether you're asked.
-- **Send:** on the Send tab, pick files, a folder, a text or the clipboard (or share from any app with **SendCtrl**), then tap the other device. If it doesn't show up, tap **Scan**, or **+** and type the address it shows on its Receive screen.
-- **Share via link:** choose **Link**, then **Share via link**, and open the address shown in a browser on the other device.
-- **In the background:** turn on **Settings > Background > Run in the background** to keep receiving with SendCtrl closed. Without it, SendCtrl only receives while it's open (or while a transfer still runs).
-
-Settings and About are behind your profile picture at the top right of every tab. History is at the top of the Receive tab, favourites at the top of the Send tab.
-
 ## Is it safe to install?
 
 - **Open source.** All of SendCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -112,6 +103,15 @@ Settings and About are behind your profile picture at the top right of every tab
 
 No storage, camera, location or contacts permission. Received files go to Downloads/SendCtrl through Android's media store, or to a folder you pick; SendCtrl reads only the files you pick or share to it.
 
+## Getting started
+
+- **Receive:** open SendCtrl on this phone and LocalSend (or SendCtrl) on the other device, on the same network. This phone shows up there by its name; send from there and accept here. Quick save decides whether you're asked.
+- **Send:** on the Send tab, pick files, a folder, a text or the clipboard (or share from any app with **SendCtrl**), then tap the other device. If it doesn't show up, tap **Scan**, or **+** and type the address it shows on its Receive screen.
+- **Share via link:** choose **Link**, then **Share via link**, and open the address shown in a browser on the other device.
+- **In the background:** turn on **Settings > Background > Run in the background** to keep receiving with SendCtrl closed. Without it, SendCtrl only receives while it's open (or while a transfer still runs).
+
+Settings and About are behind your profile picture at the top right of every tab. History is at the top of the Receive tab, favourites at the top of the Send tab.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on. Receiving in the background keeps working while SendCtrl is locked.
@@ -134,6 +134,10 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - **Stored encrypted:** this phone's certificate key (its device ID), the receive PIN and the receive history are encrypted at rest (AES-256-GCM, with a key protected by the phone's secure hardware). Settings are an ordinary file and hold no secrets.
 - SendCtrl is left out of Android's cloud backup and its phone-to-phone transfer, so nothing leaves the phone that way.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/SendCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## What SendCtrl can't do on Android
 
