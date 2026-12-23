@@ -43,6 +43,8 @@ import com.vknxworks.sendctrl.ui.components.bottomClearance
 import com.vknxworks.sendctrl.ui.history.EntryRow
 import com.vknxworks.sendctrl.ui.nav.HistoryRoute
 import com.vknxworks.sendctrl.ui.nav.LocalNavigator
+import com.vknxworks.sendctrl.ui.nav.ReceiveRoute
+import com.vknxworks.sendctrl.ui.nav.rememberTabListState
 import com.vknxworks.sendctrl.ui.settings.destinationLabel
 import com.vknxworks.sendctrl.ui.theme.CtrlColors
 import com.vknxworks.sendctrl.ui.theme.CtrlHeroRing
@@ -98,7 +100,7 @@ fun ReceiveScreen() {
         TabTitle(stringResource(R.string.tab_receive), Modifier.statusBarsPadding()) {
             CtrlSquareButton(Icons.Outlined.History, stringResource(R.string.history), onClick = { nav.navigate(HistoryRoute) })
         }
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(state = rememberTabListState(ReceiveRoute), modifier = Modifier.fillMaxSize()) {
             item {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Gutter), horizontalAlignment = Alignment.CenterHorizontally) {
                     CtrlHeroRing(if (ready) 1f else 0f, size = 200.dp, stroke = 14.dp) {

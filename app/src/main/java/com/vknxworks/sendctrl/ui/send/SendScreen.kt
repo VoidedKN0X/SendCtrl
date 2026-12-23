@@ -86,8 +86,10 @@ import com.vknxworks.sendctrl.ui.nav.FavoritesRoute
 import com.vknxworks.sendctrl.ui.nav.LocalNavigator
 import com.vknxworks.sendctrl.ui.nav.Navigator
 import com.vknxworks.sendctrl.ui.nav.SelectionRoute
+import com.vknxworks.sendctrl.ui.nav.SendRoute
 import com.vknxworks.sendctrl.ui.nav.TransferRoute
 import com.vknxworks.sendctrl.ui.nav.WebShareRoute
+import com.vknxworks.sendctrl.ui.nav.rememberTabListState
 import com.vknxworks.sendctrl.ui.theme.CtrlColors
 import com.vknxworks.sendctrl.ui.theme.Gutter
 import com.vknxworks.sendctrl.ui.theme.PulseColors
@@ -222,7 +224,7 @@ fun SendScreen() {
         TabTitle(stringResource(R.string.tab_send), Modifier.statusBarsPadding()) {
             CtrlSquareButton(Icons.Outlined.FavoriteBorder, stringResource(R.string.favourites), onClick = { nav.navigate(FavoritesRoute) })
         }
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(state = rememberTabListState(SendRoute), modifier = Modifier.fillMaxSize()) {
             item {
                 SectionLabel(stringResource(R.string.selection), Modifier.padding(start = Gutter + 16.dp, top = 4.dp, bottom = 8.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = Gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
