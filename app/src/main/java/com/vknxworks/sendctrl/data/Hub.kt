@@ -24,6 +24,7 @@ import com.vknxworks.sendctrl.net.TransferState
 import com.vknxworks.sendctrl.net.WebRequest
 import com.vknxworks.sendctrl.service.Notifier
 import com.vknxworks.sendctrl.service.ReceiveService
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -36,7 +37,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
-import java.util.concurrent.CompletableFuture
 
 /** Something that arrived while you were looking: the app opens a screen for it. */
 sealed interface Arrival {
@@ -63,7 +63,7 @@ class Hub(
     val history: History,
 ) {
     private var engine: Engine? = null
-    private val starting = CompletableFuture<Engine>()
+    private val starting = CompletableDeferred<Engine>()
     private val launched = java.util.concurrent.atomic.AtomicBoolean(false)
 
     private val _devices = MutableStateFlow<List<Device>>(emptyList())
@@ -105,6 +105,10 @@ class Hub(
         private set
     private var multicastLock: WifiManager.MulticastLock? = null
 
+    /** This phone's identity can't be opened, so there is no engine: with another one, other devices wouldn't know it. */
+    val unreadable: StateFlow<Boolean> = secrets.unreadable
+    val mayStartNew: StateFlow<Boolean> = secrets.mayStartNew
+
     val identitySaved: Boolean get() = secrets.saved
 
     /** Starts the engine once (its identity is read or made off the main thread), and follows the settings. */
@@ -113,7 +117,11 @@ class Hub(
         run {
             scope.launch(Dispatchers.IO) {
                 settings.loaded.first { it }
+                // "Run in the background" says so too, for as long as it lasts.
+                val saying = scope.launch { secrets.unreadable.collect { ReceiveService.progress(context, null) } }
                 val id = secrets.identity()
+                saying.cancel()
+                ReceiveService.progress(context, null)
                 val s = settings.settings.value
                 val e = Engine(config(s), id, s.httpToken, Saving(context) { settings.settings.value.destination }, history, ::onEvent)
                 engine = e
@@ -137,7 +145,7 @@ class Hub(
     }
 
     /** The engine, once it's there. */
-    suspend fun engine(): Engine = withContext(Dispatchers.IO) { engine ?: starting.get() }
+    suspend fun engine(): Engine = engine ?: starting.await()
 
     private fun config(s: AppSettings): Config {
         val pin = if (s.requirePin) secrets.receivePin() ?: UUID.randomUUID().toString() else null

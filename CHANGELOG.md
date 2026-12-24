@@ -4,6 +4,22 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.5 (2026-12-24)
+
+Checked on a test phone (Galaxy S9) with test builds of 0.1.4 and this version, a made-up history and a receive PIN, without a crash. The builds had no network permission, so nothing was sent to or received from another device. In 0.1.4, a start in which the key didn't answer gave this phone another identity for as long as it lasted, and what was added to the history then was gone afterwards. After the update the identity, the receive PIN and the history were still there, also when the app was stopped at each step of the change of keys, and the app's PIN still worked. With a key that doesn't answer, SendCtrl said so, had no other identity, and everything was back by itself when the key answered. With a key that doesn't work, nothing was replaced; after choosing a new identity, the old one came back with its PIN and history when its key worked again. With the PIN's key gone, a new PIN could be chosen after the fingerprint and after the phone's screen lock. A half typed address was still there after turning the phone and back. That phone has no separate security chip, so the faults themselves, the fingerprint and the screen lock were imitated.
+
+### Fixed
+- **A way back in when a phone update broke the key behind your PIN.** Some phones lose the key behind the PIN when the system is updated, and then refuse the right PIN. SendCtrl now says so, and lets you in with your fingerprint or by resetting the lock with your phone's screen lock; you then choose a PIN again. Your history and settings stay.
+- **This phone keeps its identity when the phone's secure storage doesn't give the key.** Earlier versions then went on with a temporary new one, so other devices saw a new device. SendCtrl now doesn't receive or send until the key works, says why, and keeps trying. A new identity is only made when you choose it.
+- **The receive history no longer looks empty without a word** when it can't be opened. SendCtrl says so, what arrives meanwhile joins it later, and it is never saved unencrypted. If the key is really lost, no app can open that history any more; it is kept and a new one starts.
+- **Something kept aside is never replaced** by the next thing that can't be opened.
+- **SendCtrl keeps trying** while the key doesn't work: soon at first, then every five minutes for a day. The question whether to set a receive PIN waits until one can be saved.
+- **Turning the phone keeps what you were typing** and the page you were on.
+
+### Behind the scenes
+- The keys no longer depend on the phone's separate security chip; a key that still works moves over by itself.
+- A save that can't be put in its place no longer removes the copy that was there.
+
 ## v0.1.4 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.1.3 with the app lock on, and going back to the top on Receive (bar and side rail) and Send (side rail). No other device was involved: the app was kept off the network.

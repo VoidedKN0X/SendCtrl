@@ -120,11 +120,13 @@ fun HistoryScreen() {
     val context = LocalContext.current
     val c = context.container
     val list by c.history.entries.collectAsStateWithLifecycle()
+    val aside by c.history.aside.collectAsStateWithLifecycle()
     var clearing by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.history)) {
-            if (list.isNotEmpty()) CtrlSquareButton(Icons.Outlined.DeleteSweep, stringResource(R.string.clear_history), onClick = { clearing = true })
+            if (list.isNotEmpty() || aside) CtrlSquareButton(Icons.Outlined.DeleteSweep, stringResource(R.string.clear_history), onClick = { clearing = true })
         }
+        com.vknxworks.sendctrl.ui.common.HistoryUnreadable()
         if (list.isEmpty()) {
             MessageView(Icons.Outlined.History, stringResource(R.string.nothing_received), stringResource(R.string.history_empty_body))
         } else {
@@ -141,7 +143,7 @@ fun HistoryScreen() {
     if (clearing) {
         ConfirmDialog(
             title = stringResource(R.string.clear_history_title),
-            body = stringResource(R.string.clear_history_body),
+            body = stringResource(R.string.clear_history_body) + if (aside) " " + stringResource(R.string.clear_history_aside) else "",
             confirm = stringResource(R.string.clear),
             onDismiss = { clearing = false },
             onConfirm = { clearing = false; c.history.clear() },

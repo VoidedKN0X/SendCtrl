@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import com.vknxworks.sendctrl.container
 import com.vknxworks.sendctrl.MainActivity
 import com.vknxworks.sendctrl.R
 import com.vknxworks.sendctrl.net.FileState
@@ -159,8 +160,11 @@ object Notifier {
             .setOnlyAlertOnce(true)
             .setCategory(Notification.CATEGORY_SERVICE)
         if (active == null) {
-            b.setContentTitle(context.getString(R.string.service_ready))
-                .setContentText(context.getString(R.string.service_ready_sub))
+            // Never "Ready to receive" while this phone's identity can't be opened.
+            val shut = context.container.secrets.unreadable.value
+            val text = context.getString(if (shut) R.string.identity_unreadable_notify else R.string.service_ready_sub)
+            b.setContentTitle(context.getString(if (shut) R.string.not_receiving else R.string.service_ready)).setContentText(text)
+            if (shut) b.setStyle(Notification.BigTextStyle().bigText(text))
         } else {
             val total = active.total.coerceAtLeast(1)
             val pct = (active.done * 100 / total).toInt().coerceIn(0, 100)

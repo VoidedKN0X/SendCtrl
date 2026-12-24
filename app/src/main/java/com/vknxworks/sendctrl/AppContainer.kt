@@ -32,13 +32,17 @@ class AppContainer(val context: Context) {
     private val dataKeys = DataKeyStore(context.filesDir, KeystoreWrapper("sendctrl_data_at_rest"))
 
     /** This device's certificate (its LocalSend ID) and the receive PIN. */
-    val secrets = Secrets(context.filesDir, dataKeys)
+    val secrets = Secrets(context.filesDir, dataKeys, appScope, ::notSaved, com.vknxworks.sendctrl.data.KEEP_TRYING)
 
     /** What arrived: files and messages. */
-    val history = History(context, dataKeys, appScope)
+    val history = History(context.filesDir, dataKeys, appScope, { com.vknxworks.sendctrl.data.Files.delete(context, android.net.Uri.parse(it)) }, ::notSaved, com.vknxworks.sendctrl.data.KEEP_TRYING)
 
     /** The LocalSend engine and what the screens show of it. */
     val hub = Hub(context, appScope, settings, secrets, history)
+
+    private fun notSaved() {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(context, R.string.not_saved, android.widget.Toast.LENGTH_LONG).show() }
+    }
 
     /** The app lock's PIN and fingerprint key (the shared Ctrl series lock). */
     val vault = LockVault(context, "sendctrl")
@@ -56,11 +60,18 @@ class AppContainer(val context: Context) {
     }
 
     /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
+
+    /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock
      * protects (the receive history) is cleared and the lock turned off, as on Linux. The received files stay.
      */
     suspend fun forgetEverything() {
-        withContext(Dispatchers.IO) { history.clearNow() }
+        history.clearNow()
         vault.disable()
         AppLock.markUnlocked()
     }

@@ -67,6 +67,7 @@ fun ReceiveScreen() {
     val fp by c.hub.fingerprint.collectAsStateWithLifecycle()
     val port by c.hub.port.collectAsStateWithLifecycle()
     val history by c.history.entries.collectAsStateWithLifecycle()
+    // Not while this phone's identity can't be opened: there is no engine then.
     val ready = server.running && settings.receive
     // "Visible only while Receive is open" (Settings): the hub knows when this tab is on screen.
     androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
@@ -76,7 +77,10 @@ fun ReceiveScreen() {
     // First start: offer to protect receiving with a PIN (once; Settings > Require PIN does the same later).
     var askPin by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val loaded by c.settings.loaded.collectAsStateWithLifecycle()
-    if (loaded && !settings.pinOffered && !settings.requirePin && !askPin) {
+    // Not over the page that says this phone's identity can't be opened: no PIN can be saved then.
+    val secretsRead by c.secrets.ready.collectAsStateWithLifecycle()
+    val secretsShut by c.secrets.unreadable.collectAsStateWithLifecycle()
+    if (loaded && secretsRead && !secretsShut && !settings.pinOffered && !settings.requirePin && !askPin) {
         com.vknxworks.sendctrl.ui.components.CtrlAlertDialog(
             onDismissRequest = { c.appScope.launch { c.settings.update { it.copy(pinOffered = true) } } },
             title = { androidx.compose.material3.Text(stringResource(R.string.pin_offer_title), style = androidx.compose.material3.MaterialTheme.typography.titleLarge) },
@@ -101,6 +105,7 @@ fun ReceiveScreen() {
             CtrlSquareButton(Icons.Outlined.History, stringResource(R.string.history), onClick = { nav.navigate(HistoryRoute) })
         }
         LazyColumn(state = rememberTabListState(ReceiveRoute), modifier = Modifier.fillMaxSize()) {
+            item { com.vknxworks.sendctrl.ui.common.IdentityUnreadable() }
             item {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Gutter), horizontalAlignment = Alignment.CenterHorizontally) {
                     CtrlHeroRing(if (ready) 1f else 0f, size = 200.dp, stroke = 14.dp) {
@@ -114,7 +119,9 @@ fun ReceiveScreen() {
                     Spacer(Modifier.height(12.dp))
                     StatusTag(stringResource(if (ready) R.string.ready_to_receive else R.string.not_receiving), ready)
                     Spacer(Modifier.height(10.dp))
+                    val shut by c.hub.unreadable.collectAsStateWithLifecycle()
                     val hint = when {
+                        shut -> stringResource(R.string.identity_unreadable_notify)
                         server.error != null -> stringResource(R.string.listen_failed, port.takeIf { it > 0 } ?: settings.port, server.error ?: "")
                         !settings.receive -> stringResource(R.string.receiving_off)
                         !server.multicast -> stringResource(R.string.no_network_hint)

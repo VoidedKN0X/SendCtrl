@@ -4,7 +4,8 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import com.vknxworks.sendctrl.data.crypto.DataKeyStore
-import com.vknxworks.sendctrl.data.crypto.SealedFile
+import com.vknxworks.sendctrl.data.crypto.Kept
+import com.vknxworks.sendctrl.data.crypto.KeptFile
 import com.vknxworks.sendctrl.net.HistorySink
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,50 +38,41 @@ data class HistoryEntry(
 }
 
 /**
- * The receive history, newest first (at most 500), sealed with the data key at rest. Written by the engine, also
- * while SendCtrl is in the background.
+ * The receive history, newest first (at most 500), sealed with the data key at rest and never written unencrypted
+ * ([Kept]). Written by the engine, also while SendCtrl is in the background. While it can't be opened, what arrives is
+ * kept in memory and joins it later; if its key is really lost it is kept aside and a new history starts.
  */
-class History(private val context: Context, private val keys: DataKeyStore, private val scope: CoroutineScope) : HistorySink {
-    private val file = File(context.filesDir, "history.bin")
-    private val tmp = File(context.filesDir, "history.bin.tmp")
-    private val aside = File(context.filesDir, "history.bin.unreadable")
-    private val json = Json { ignoreUnknownKeys = true }
-    private val ser = ListSerializer(HistoryEntry.serializer())
+class History(
+    private val dir: File,
+    keys: DataKeyStore,
+    private val scope: CoroutineScope,
+    private val deleteFile: (String) -> Unit = {},
+    onNotSaved: () -> Unit = {},
+    retries: List<Long>? = null,
+) : HistorySink {
     private val state = MutableStateFlow<List<HistoryEntry>>(emptyList())
-    private var loaded = false
+    private val kept = file(dir, keys).let { f ->
+        if (retries == null) Kept(f, emptyList(), keys, scope, onChange = { state.value = it }, goOn = true, onNotSaved = onNotSaved)
+        else Kept(f, emptyList(), keys, scope, onChange = { state.value = it }, goOn = true, onNotSaved = onNotSaved, retries = retries)
+    }
 
     val entries: StateFlow<List<HistoryEntry>> = state
+    /** The history can't be opened now. What arrives meanwhile joins it later. */
+    val unreadable: StateFlow<Boolean> = kept.unreadable
+    /** There is an earlier history that can't be opened: the one in use, or one kept aside. */
+    val aside: StateFlow<Boolean> = kept.aside
 
     init {
-        scope.launch(Dispatchers.IO) { synchronized(this@History) { load() } }
+        kept.start()
     }
 
-    private fun load() {
-        if (loaded) return
-        loaded = true
-        if (!file.exists()) return
-        val key = keys.get(create = true) ?: return
-        state.value = try {
-            json.decodeFromString(ser, SealedFile.open(key, file.readBytes()).toString(Charsets.UTF_8))
-        } catch (e: Exception) {
-            runCatching { aside.delete(); file.renameTo(aside) }
-            emptyList()
-        }
-    }
+    /** "Try again". */
+    fun retry() = kept.retry()
 
-    private fun save(list: List<HistoryEntry>) {
-        state.value = list
-        val key = keys.get(create = true) ?: return
-        val sealed = SealedFile.sealChecked(key, json.encodeToString(ser, list).toByteArray()) ?: return
-        runCatching { SealedFile.writeAtomic(file, tmp, sealed) }
-    }
+    /** A history that an old one joined can be longer: it keeps that length, and doesn't lose all of the rest at once. */
+    private fun limit(size: Int) = maxOf(MAX, size)
 
-    private fun change(f: (List<HistoryEntry>) -> List<HistoryEntry>) {
-        synchronized(this) {
-            load()
-            save(f(state.value).take(MAX))
-        }
-    }
+    private fun change(f: (List<HistoryEntry>) -> List<HistoryEntry>) = kept.post { f(it).take(limit(it.size)) }
 
     private fun now() = System.currentTimeMillis() / 1000
 
@@ -92,24 +84,29 @@ class History(private val context: Context, private val keys: DataKeyStore, priv
 
     /** Removes the entry; with [deleteFile] the received file too. */
     fun remove(id: String, deleteFile: Boolean) {
-        scope.launch(Dispatchers.IO) {
-            var gone: HistoryEntry? = null
-            change { list -> list.filterNot { e -> (e.id == id).also { if (it) gone = e } } }
-            val e = gone
-            if (deleteFile && e != null && e.path.isNotEmpty()) Files.delete(context, Uri.parse(e.path))
-        }
+        val gone = state.value.firstOrNull { it.id == id }
+        change { list -> list.filterNot { it.id == id } }
+        if (deleteFile && gone != null && gone.path.isNotEmpty()) scope.launch(Dispatchers.IO) { this@History.deleteFile(gone.path) }
     }
 
-    /** Forgets the history (the files stay). */
+    /** Forgets the history, also one that can't be opened (the files stay). */
     fun clear() {
-        scope.launch(Dispatchers.IO) { change { emptyList() } }
+        scope.launch(Dispatchers.IO) { kept.wipe() }
     }
 
     /** At once, for "Forgot PIN?". */
-    fun clearNow() = change { emptyList() }
+    suspend fun clearNow() = kept.wipe()
 
     companion object {
         const val MAX = 500
+        private val json = Json { ignoreUnknownKeys = true }
+        private val ser = ListSerializer(HistoryEntry.serializer())
+
+        fun file(dir: File, keys: DataKeyStore) = KeptFile(
+            dir, "history.bin", keys, emptyList(),
+            decode = { json.decodeFromString(ser, it) }, encode = { json.encodeToString(ser, it) },
+            merge = { now, older -> (now + older).distinctBy { it.id }.sortedByDescending { it.time } },
+        )
     }
 }
 
