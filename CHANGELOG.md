@@ -4,6 +4,13 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.7 (2026-12-26)
+
+CHECKED_LINE
+
+### Fixed
+- **A settings file never holds the standard settings in place of yours.** That could happen when Android ended SendCtrl while you picked the file. Now SendCtrl waits until your settings have been read, and saves nothing and says so when they can't be.
+
 ## v0.1.6 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, a made-up history and a receive PIN, without network permission and without a crash: updating from 0.1.5 with the app lock on, where this phone's identity, the receive PIN and the history stayed; turning the lock off and on again; damaged settings, which 0.1.5 silently replaced by the standard ones, with receiving on, and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; and "Forgot PIN?" to the end. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, both lock files damaged, a change without a key, and choosing another folder. **Not tried:** sending to or receiving from another device, and a real fingerprint.

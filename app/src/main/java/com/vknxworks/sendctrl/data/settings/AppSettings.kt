@@ -17,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -200,6 +201,12 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 read.value = true
             }
         }
+    }
+
+    /** The saved settings, or null while they can't be read: never what only counts meanwhile. Waits for the first read. */
+    suspend fun saved(): AppSettings? {
+        loaded.first { it }
+        return safe.dataOrCautious.first().takeIf { it !== safe.cautious }?.toSettings()
     }
 
     private fun Preferences.toSettings() = AppSettings(
