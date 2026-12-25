@@ -50,6 +50,7 @@
     <string name="lock_pin_too_easy">Trop facile à deviner. Choisissez un code PIN moins évident.</string>
     <string name="lock_pin_mismatch">Les codes PIN ne correspondent pas. Recommencez.</string>
     <string name="lock_save_failed">Impossible d\'enregistrer le code PIN. Réessayez.</string>
+    <string name="lock_off_failed">Le verrouillage n\'a pas pu être désactivé et reste actif. Réessayez.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Suivant</string>
     <string name="lock_done">OK</string>
@@ -335,5 +336,17 @@
     <string name="history_unreadable">Votre historique de réception ne peut pas être ouvert pour l\'instant : le stockage sécurisé du téléphone ne donne pas la clé. Rien n\'a été supprimé. Ce qui arrive maintenant le rejoindra quand il s\'ouvrira. Touchez pour réessayer.</string>
     <string name="history_aside">Un ancien historique de réception est chiffré et ne peut pas être ouvert. Il est conservé, pas supprimé, et revient tout seul si la clé fonctionne à nouveau un jour. Sans la clé, aucune mise à jour de l\'app ne peut l\'ouvrir. Les fichiers reçus sont toujours au même endroit.</string>
     <string name="clear_history_aside">L\'ancien historique qui ne peut pas être ouvert est effacé aussi.</string>
-    <string name="not_saved">Pas encore enregistré : le stockage sécurisé du téléphone ne donne pas la clé. SendCtrl continue d\'essayer tant qu\'il est ouvert.</string>
+    <string name="not_saved">Pas encore enregistré : le stockage du téléphone est plein, ou son stockage sécurisé ne donne pas la clé. SendCtrl continue d\'essayer tant qu\'il fonctionne ; d\'ici là, la modification n\'est qu\'en mémoire.</string>
+    <string name="settings_file_unreadable">Impossible pour le moment : vos réglages ne peuvent pas être lus. Rouvrez l\'app pour réessayer ou recommencer.</string>
+    <string name="settings_unreadable">Vos réglages ne peuvent pas être lus</string>
+    <string name="settings_unreadable_body">Le fichier de vos réglages est endommagé ou vide. Rien n\'a été modifié. Tant qu\'il ne peut pas être lu, les réglages par défaut s\'appliquent, avec tout ce qui masque ou protège activé, et les changements de réglages ne sont pas enregistrés.</string>
+    <string name="settings_unreadable_try_again">Réessayer</string>
+    <string name="settings_unreadable_start_over">Recommencer</string>
+    <string name="settings_unreadable_still">Les réglages ne peuvent toujours pas être lus.</string>
+    <string name="settings_unreadable_sure">Recommencer avec les réglages par défaut ?</string>
+    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé.</string>
+    <string name="settings_unreadable_back">Retour</string>
+    <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
+    <string name="settings_shut">SendCtrl ne peut pas lire ses réglages et n\'envoie ni ne reçoit rien pour le moment. Les autres appareils prendraient ce téléphone pour un autre.</string>
+    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de SendCtrl dans les paramètres Android.</string>
 </resources>

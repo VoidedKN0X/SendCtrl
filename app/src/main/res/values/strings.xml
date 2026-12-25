@@ -59,6 +59,7 @@
     <string name="lock_pin_too_easy">Too easy to guess. Try a less obvious PIN.</string>
     <string name="lock_pin_mismatch">The PINs didn\'t match. Start again.</string>
     <string name="lock_save_failed">Couldn\'t save the PIN. Try again.</string>
+    <string name="lock_off_failed">The lock couldn\'t be turned off and is still on. Try again.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Next</string>
     <string name="lock_done">Done</string>
@@ -364,5 +365,17 @@
     <string name="history_unreadable">Your receive history can\'t be opened now: the phone\'s secure storage doesn\'t give the key. Nothing was deleted. What arrives now joins it when it opens again. Tap to try again.</string>
     <string name="history_aside">An earlier receive history is encrypted and can\'t be opened. It is kept, not deleted, and comes back by itself if the key ever works again. Without the key, no app update can open it. The received files are where they were.</string>
     <string name="clear_history_aside">That includes the earlier history that can\'t be opened now.</string>
-    <string name="not_saved">Not saved yet: the phone\'s secure storage doesn\'t give the key. SendCtrl keeps trying while it is open.</string>
+    <string name="not_saved">Not saved yet: the phone\'s storage is full, or its secure storage doesn\'t give the key. SendCtrl keeps trying for as long as it runs; until then the change is only in memory.</string>
+    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again to try again or start over.</string>
+    <string name="settings_unreadable">Your settings can\'t be read</string>
+    <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
+    <string name="settings_unreadable_try_again">Try again</string>
+    <string name="settings_unreadable_start_over">Start over</string>
+    <string name="settings_unreadable_still">The settings still can\'t be read.</string>
+    <string name="settings_unreadable_sure">Start over with the standard settings?</string>
+    <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
+    <string name="settings_unreadable_back">Back</string>
+    <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="settings_shut">SendCtrl can\'t read its settings, so it neither sends nor receives now. Other devices would take this phone for another one.</string>
+    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear SendCtrl\'s storage in Android\'s settings.</string>
 </resources>

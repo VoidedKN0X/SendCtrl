@@ -63,6 +63,19 @@ fun IdentityUnreadable() {
     }
 }
 
+/** Why SendCtrl neither receives nor sends: its settings can't be read. The button brings the question about them back. */
+@Composable
+fun SettingsShut() {
+    val c = LocalContext.current.container
+    val shut by c.settings.safe.unreadable.collectAsStateWithLifecycle()
+    if (!shut) return
+    Column(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        WarningCard(stringResource(R.string.settings_shut), Icons.Outlined.Lock)
+        // A change that is refused asks again.
+        PillButton(stringResource(R.string.unreadable_try), { c.appScope.launch { if (!c.settings.safe.tryAgain()) c.settings.update { it } } }, Modifier.fillMaxWidth())
+    }
+}
+
 /** An earlier history that can't be opened: it is kept, and what arrives now goes on. */
 @Composable
 fun HistoryUnreadable() {

@@ -53,6 +53,10 @@ fun BackupGroup() {
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
+        if (c.settings.safe.unreadable.value) {
+            toast(R.string.settings_file_unreadable)
+            return@rememberLauncherForActivityResult
+        }
         val text = SettingsBackups.export(SettingsBackups.from(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
         val app = context.applicationContext
         // In the app's scope, so leaving Settings right after picking the file doesn't cut the file short.
@@ -70,6 +74,10 @@ fun BackupGroup() {
 
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
+        if (c.settings.safe.unreadable.value) {
+            toast(R.string.settings_file_unreadable)
+            return@rememberLauncherForActivityResult
+        }
         scope.launch {
             val result = runCatching {
                 val text = withContext(Dispatchers.IO) { readSmall(context, uri) } ?: throw BackupFormatException(newer = false)
@@ -107,7 +115,10 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        c.settings.update { SettingsBackups.apply(b, it) }
+                        if (!c.settings.update { SettingsBackups.apply(b, it) }) {
+                            withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() }
+                            return@launch
+                        }
                         withContext(Dispatchers.Main) {
                             b.wallpaperColour?.let { PulseAccent.set(it) }
                             b.reduceTransparency?.let { PulseAccent.changeReduceTransparency(it) }

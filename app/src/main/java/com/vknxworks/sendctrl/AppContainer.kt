@@ -70,10 +70,21 @@ class AppContainer(val context: Context) {
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock
      * protects (the receive history) is cleared and the lock turned off, as on Linux. The received files stay.
      */
-    suspend fun forgetEverything() {
-        history.clearNow()
-        vault.disable()
+    suspend fun forgetEverything(): Boolean {
+        try {
+            history.clearNow()
+        } catch (_: java.io.IOException) {
+            // Still on the phone: the lock stays on.
+            return false
+        }
+        // The lock last; when that can't be saved it stays on.
+        try {
+            vault.disable()
+        } catch (_: java.io.IOException) {
+            return false
+        }
         AppLock.markUnlocked()
+        return true
     }
 
     fun onLocked() {

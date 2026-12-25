@@ -116,7 +116,7 @@ class Hub(
         if (!launched.compareAndSet(false, true)) return
         run {
             scope.launch(Dispatchers.IO) {
-                settings.loaded.first { it }
+                settings.known.first { it }
                 // "Run in the background" says so too, for as long as it lasts.
                 val saying = scope.launch { secrets.unreadable.collect { ReceiveService.progress(context, null) } }
                 val id = secrets.identity()

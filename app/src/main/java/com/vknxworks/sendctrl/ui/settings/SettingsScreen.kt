@@ -159,8 +159,8 @@ private fun ReceiveGroup(settings: AppSettings, set: ((AppSettings) -> AppSettin
         if (uri != null) {
             runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             val old = settings.destination
-            set { it.copy(destination = uri.toString()) }
-            release(context, old, uri.toString())
+            // The folder from before keeps its access until the new one is saved.
+            c.appScope.launch { if (c.settings.update { it.copy(destination = uri.toString()) }) release(context, old, uri.toString()) }
         }
     }
     Group(stringResource(R.string.receive)) {
@@ -188,8 +188,7 @@ private fun ReceiveGroup(settings: AppSettings, set: ((AppSettings) -> AppSettin
             trailing = if (settings.destination.isEmpty()) null else ({
                 CtrlSquareButton(Icons.Outlined.Restore, stringResource(R.string.back_to_downloads), onClick = {
                     val old = settings.destination
-                    set { it.copy(destination = "") }
-                    release(context, old, "")
+                    c.appScope.launch { if (c.settings.update { it.copy(destination = "") }) release(context, old, "") }
                 }, size = 40.dp)
             }),
         )

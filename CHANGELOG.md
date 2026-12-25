@@ -4,6 +4,18 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.6 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, a made-up history and a receive PIN, without network permission and without a crash: updating from 0.1.5 with the app lock on, where this phone's identity, the receive PIN and the history stayed; turning the lock off and on again; damaged settings, which 0.1.5 silently replaced by the standard ones, with receiving on, and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; and "Forgot PIN?" to the end. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, both lock files damaged, a change without a key, and choosing another folder. **Not tried:** sending to or receiving from another device, and a real fingerprint.
+
+### Fixed
+- **Settings that can't be read are no longer taken for the standard ones.** SendCtrl says so and lets you try again or start over. Until then SendCtrl hides itself in screenshots and recent apps and neither sends nor receives, because other devices would take your phone for another one, and nothing is written over the damaged file.
+- **A damaged lock file no longer turns the app lock off.** SendCtrl keeps a second copy, and your PIN is checked with that. If both can't be read, the app stays locked.
+- When the phone's secure storage gives no key for a change you made, SendCtrl says that the change is only in memory until it does.
+- Choosing another folder for received files only lets go of the old one once the new one is saved.
+- "Forgot PIN?" only turns the app lock off once everything it deletes is gone from the phone. When something can't be deleted, the lock stays on and SendCtrl says so.
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and SendCtrl says so.
+
 ## v0.1.5 (2026-12-24)
 
 Checked on a test phone (Galaxy S9) with test builds of 0.1.4 and this version, a made-up history and a receive PIN, without a crash. The builds had no network permission, so nothing was sent to or received from another device. In 0.1.4, a start in which the key didn't answer gave this phone another identity for as long as it lasted, and what was added to the history then was gone afterwards. After the update the identity, the receive PIN and the history were still there, also when the app was stopped at each step of the change of keys, and the app's PIN still worked. With a key that doesn't answer, SendCtrl said so, had no other identity, and everything was back by itself when the key answered. With a key that doesn't work, nothing was replaced; after choosing a new identity, the old one came back with its PIN and history when its key worked again. With the PIN's key gone, a new PIN could be chosen after the fingerprint and after the phone's screen lock. A half typed address was still there after turning the phone and back. That phone has no separate security chip, so the faults themselves, the fingerprint and the screen lock were imitated.

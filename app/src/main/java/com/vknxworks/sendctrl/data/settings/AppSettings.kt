@@ -5,8 +5,6 @@ import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -19,15 +17,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.io.IOException
 
-val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "sendctrl")
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "sendctrl")
 
 /** How long SendCtrl can be in the background before the app lock asks again (-1: only after a restart). */
 enum class LockTimeout(@StringRes val label: Int, val millis: Long) {
@@ -152,15 +150,25 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val httpToken = stringPreferencesKey("http_token")
     }
 
-    /** The saved settings; if the settings file can't be read, the defaults instead of a crash. */
-    private val prefs: Flow<Preferences> = context.appDataStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
+    /** The settings file. While it can't be read, SendCtrl neither receives nor sends ([known]). */
+    val safe = SafePrefs(context.appDataStore, File(context.filesDir, "datastore/sendctrl.preferences_pb")) {
+        it[K.hideScreenshots] = true
+        it[K.hideRecents] = true
+        it[K.receive] = false
+        it[K.background] = false
+        it[K.quickSave] = QuickSave.OFF.key
+        it[K.requirePin] = true
+        it[K.webAuto] = false
+        it[K.saveHistory] = false
+        it[K.pinOffered] = true
     }
 
-    private val current = MutableStateFlow(AppSettings())
+    private val prefs: Flow<Preferences> = safe.dataOrCautious
+
+    private val current = MutableStateFlow(safe.cautious.toSettings())
     private val read = MutableStateFlow(false)
 
-    /** The settings; the defaults until the saved ones have been read (see [loaded]). */
+    /** The settings; the cautious ones ([safe]) until the saved ones have been read (see [loaded]). */
     val settings: StateFlow<AppSettings> = current
 
     /**
@@ -169,11 +177,18 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
      */
     val loaded: StateFlow<Boolean> = read
 
+    private val real = MutableStateFlow(false)
+
+    /** [settings] are the saved ones, and not the cautious ones: with those, other devices would see another device. */
+    val known: StateFlow<Boolean> = real
+
     init {
         scope.launch {
             var filled = false
-            prefs.map { it.toSettings() }.collect { s ->
-                if ((s.alias.isBlank() || s.httpToken.isBlank() || s.deviceModel.isBlank()) && !filled) {
+            prefs.collect { p ->
+                val s = p.toSettings()
+                val shut = p === safe.cautious
+                if (!shut && (s.alias.isBlank() || s.httpToken.isBlank() || s.deviceModel.isBlank()) && !filled) {
                     // First start: a made-up name, the phone's model and the plain-HTTP token, kept from now on
                     // (the saved values come round again in a moment).
                     filled = true
@@ -181,6 +196,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                     return@collect
                 }
                 current.value = s
+                if (!shut) real.value = true
                 read.value = true
             }
         }
@@ -215,10 +231,10 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         httpToken = this[K.httpToken] ?: "",
     )
 
-    /** Saves a change. If the phone's storage fails, the change is dropped instead of closing the app. */
-    suspend fun update(transform: (AppSettings) -> AppSettings) {
+    /** Saves a change. False when that isn't possible: then nothing changed. */
+    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
         try {
-            context.appDataStore.edit { p ->
+            safe.edit { p ->
                 var s = transform(p.toSettings())
                 if (s.alias.isBlank()) s = s.copy(alias = DeviceNames.randomAlias(context.resources.configuration.locales[0].language))
                 if (s.deviceModel.isBlank()) s = s.copy(deviceModel = DeviceNames.model())
@@ -250,8 +266,10 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.hideRecents] = s.hideRecents
                 p[K.httpToken] = s.httpToken
             }
-        } catch (e: IOException) {
-            // Nothing to do: the settings stay as they were.
+            return true
+        } catch (_: IOException) {
+            // The settings stay as they were.
+            return false
         }
     }
 }

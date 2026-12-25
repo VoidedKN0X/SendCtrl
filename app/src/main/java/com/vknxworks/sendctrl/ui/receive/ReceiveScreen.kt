@@ -106,6 +106,7 @@ fun ReceiveScreen() {
         }
         LazyColumn(state = rememberTabListState(ReceiveRoute), modifier = Modifier.fillMaxSize()) {
             item { com.vknxworks.sendctrl.ui.common.IdentityUnreadable() }
+            item { com.vknxworks.sendctrl.ui.common.SettingsShut() }
             item {
                 Column(Modifier.fillMaxWidth().padding(horizontal = Gutter), horizontalAlignment = Alignment.CenterHorizontally) {
                     CtrlHeroRing(if (ready) 1f else 0f, size = 200.dp, stroke = 14.dp) {
@@ -120,7 +121,9 @@ fun ReceiveScreen() {
                     StatusTag(stringResource(if (ready) R.string.ready_to_receive else R.string.not_receiving), ready)
                     Spacer(Modifier.height(10.dp))
                     val shut by c.hub.unreadable.collectAsStateWithLifecycle()
+                    val settingsShut by c.settings.safe.unreadable.collectAsStateWithLifecycle()
                     val hint = when {
+                        settingsShut -> stringResource(R.string.settings_shut)
                         shut -> stringResource(R.string.identity_unreadable_notify)
                         server.error != null -> stringResource(R.string.listen_failed, port.takeIf { it > 0 } ?: settings.port, server.error ?: "")
                         !settings.receive -> stringResource(R.string.receiving_off)

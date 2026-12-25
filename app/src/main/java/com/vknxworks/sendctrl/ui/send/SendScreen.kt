@@ -226,6 +226,7 @@ fun SendScreen() {
         }
         LazyColumn(state = rememberTabListState(SendRoute), modifier = Modifier.fillMaxSize()) {
             item { com.vknxworks.sendctrl.ui.common.IdentityUnreadable() }
+            item { com.vknxworks.sendctrl.ui.common.SettingsShut() }
             item {
                 SectionLabel(stringResource(R.string.selection), Modifier.padding(start = Gutter + 16.dp, top = 4.dp, bottom = 8.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = Gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -1,5 +1,6 @@
 package com.vknxworks.sendctrl
 
+import com.vknxworks.sendctrl.ui.components.SettingsNotice
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
@@ -147,7 +148,10 @@ class MainActivity : ComponentActivity() {
             }
             SendCtrlTheme(dark) {
                 // Nothing of the app is shown while the app lock is locked.
-                AppLockGate { AppRoot() }
+                AppLockGate {
+                    AppRoot()
+                    if (AppLock.request == null) SettingsNotice(c.settings.safe)
+                }
             }
         }
     }
