@@ -49,6 +49,7 @@
     <string name="lock_repeat_pin">Dieselbe PIN noch einmal eingeben</string>
     <string name="lock_pin_too_easy">Zu leicht zu erraten. Wähle eine weniger offensichtliche PIN.</string>
     <string name="lock_pin_mismatch">Die PINs stimmen nicht überein. Fang noch einmal an.</string>
+    <string name="lock_saving">Wird gespeichert…</string>
     <string name="lock_save_failed">PIN konnte nicht gespeichert werden. Versuche es erneut.</string>
     <string name="lock_off_failed">Die Sperre konnte nicht ausgeschaltet werden und ist noch an. Versuche es noch einmal.</string>
     <string name="lock_ok">OK</string>
@@ -348,5 +349,5 @@
     <string name="settings_unreadable_back">Zurück</string>
     <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
     <string name="settings_shut">SendCtrl kann seine Einstellungen nicht lesen und sendet und empfängt deshalb gerade nichts. Andere Geräte würden dieses Smartphone für ein anderes halten.</string>
-    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von SendCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die Sperre ist noch an: Nicht alles ist gelöscht. Versuche es erneut.</string>
 </resources>

@@ -6,7 +6,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -47,7 +48,7 @@ class KeptIdentityTest {
     private val historyFile get() = File(dir, "history.bin")
 
     @Before fun setUp() { dir = JFiles.createTempDirectory("send").toFile() }
-    @After fun tearDown() { scope.cancel(); dir.deleteRecursively() }
+    @After fun tearDown() { runBlocking { scope.coroutineContext.job.cancelAndJoin() }; dir.deleteRecursively() }
 
     private fun secrets() = Secrets(dir, DataKeyStore(dir, phone), scope, retries = emptyList())
     private fun history() = History(dir, DataKeyStore(dir, phone), scope, retries = emptyList())
