@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.7 (2026-12-26)
 
-CHECKED_LINE
+Checked before this release was published, with test builds shrunk like the released ones, a made-up history and a receive PIN, without network permission and without a crash. **On a Samsung Galaxy S9:** updating from 0.1.6 with the app lock on, where this phone's identity, the receive PIN and the history stayed; a wrong PIN, after which every key looked as before; turning the lock off and on again with a restart after each, also with Cancel and Back tapped while it was being saved; typing four digits, turning the phone and finishing the PIN, in Dutch and German with large text; saving the settings to a file after Android had ended SendCtrl behind the file page; damaged settings, where the export said so, left no file and didn't change an earlier one; "Forgot PIN?" to the end; and the first page in German. It opened in 0.34 seconds instead of 0.45 (average of three starts). **On an Android emulator:** the update, the PIN pages and the export once more; the fingerprint, which now asks for the PIN first; the first page in Dutch and French; and the pages with large text and in the light theme. **Only in automatic tests:** a lock that can't be turned off because the app locks at that moment, and the message when not everything can be deleted. **Not tried:** sending to or receiving from another device, and a real fingerprint.
 
 ### Changed
 - **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
