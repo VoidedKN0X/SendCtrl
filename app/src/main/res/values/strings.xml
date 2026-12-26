@@ -367,7 +367,7 @@
     <string name="history_aside">An earlier receive history is encrypted and can\'t be opened. It is kept, not deleted, and comes back by itself if the key ever works again. Without the key, no app update can open it. The received files are where they were.</string>
     <string name="clear_history_aside">That includes the earlier history that can\'t be opened now.</string>
     <string name="not_saved">Not saved yet: the phone\'s storage is full, or its secure storage doesn\'t give the key. SendCtrl keeps trying for as long as it runs; until then the change is only in memory.</string>
-    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again to try again or start over.</string>
+    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again.</string>
     <string name="settings_unreadable">Your settings can\'t be read</string>
     <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
     <string name="settings_unreadable_try_again">Try again</string>

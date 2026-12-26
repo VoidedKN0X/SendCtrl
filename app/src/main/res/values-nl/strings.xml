@@ -334,7 +334,7 @@
     <string name="history_aside">Een eerdere ontvangstgeschiedenis is versleuteld en kan niet geopend worden. Ze blijft bewaard, wordt niet verwijderd en komt vanzelf terug als de sleutel ooit weer werkt. Zonder de sleutel kan geen enkele app-update ze openen. De ontvangen bestanden staan waar ze stonden.</string>
     <string name="clear_history_aside">Ook de eerdere geschiedenis die nu niet geopend kan worden, wordt gewist.</string>
     <string name="not_saved">Nog niet bewaard: de opslag van de telefoon is vol, of de beveiligde opslag geeft de sleutel niet. SendCtrl blijft proberen zolang het draait; tot dan staat de wijziging alleen in het geheugen.</string>
-    <string name="settings_file_unreadable">Kan nu niet: je instellingen kunnen niet gelezen worden. Open de app opnieuw om het nog eens te proberen of opnieuw te beginnen.</string>
+    <string name="settings_file_unreadable">Kan nu niet: je instellingen zijn niet te lezen. Open de app opnieuw.</string>
     <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
     <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
     <string name="settings_unreadable_try_again">Opnieuw proberen</string>

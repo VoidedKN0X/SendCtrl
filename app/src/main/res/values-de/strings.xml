@@ -338,7 +338,7 @@
     <string name="history_aside">Ein früherer Empfangsverlauf ist verschlüsselt und lässt sich nicht öffnen. Er bleibt erhalten, wird nicht gelöscht und kommt von selbst zurück, falls der Schlüssel je wieder funktioniert. Ohne den Schlüssel kann ihn kein App-Update öffnen. Die empfangenen Dateien sind, wo sie waren.</string>
     <string name="clear_history_aside">Auch der frühere Verlauf, der sich gerade nicht öffnen lässt, wird gelöscht.</string>
     <string name="not_saved">Noch nicht gespeichert: Der Speicher des Smartphones ist voll, oder der sichere Speicher gibt den Schlüssel nicht heraus. SendCtrl versucht es weiter, solange es läuft; bis dahin ist die Änderung nur im Arbeitsspeicher.</string>
-    <string name="settings_file_unreadable">Geht gerade nicht: Deine Einstellungen können nicht gelesen werden. Öffne die App erneut, um es noch einmal zu versuchen oder neu zu beginnen.</string>
+    <string name="settings_file_unreadable">Geht nicht: Einstellungen sind nicht lesbar. Öffne die App erneut.</string>
     <string name="settings_unreadable">Deine Einstellungen können nicht gelesen werden</string>
     <string name="settings_unreadable_body">Die Datei mit deinen Einstellungen ist beschädigt oder leer. Es wurde nichts geändert. Solange sie nicht gelesen werden kann, gelten die Standardeinstellungen, wobei alles eingeschaltet ist, was etwas verbirgt oder schützt, und Änderungen an Einstellungen werden nicht gespeichert.</string>
     <string name="settings_unreadable_try_again">Erneut versuchen</string>

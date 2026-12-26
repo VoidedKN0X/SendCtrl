@@ -59,6 +59,7 @@ fun BackupGroup() {
             // Read now: Android may have ended the app behind its file page.
             val own = c.settings.saved()
             if (own == null) {
+                withContext(Dispatchers.IO) { com.vknxworks.sendctrl.data.ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
                 withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_file_unreadable, Toast.LENGTH_LONG).show() }
                 return@launch
             }

@@ -338,7 +338,7 @@
     <string name="history_aside">Un ancien historique de réception est chiffré et ne peut pas être ouvert. Il est conservé, pas supprimé, et revient tout seul si la clé fonctionne à nouveau un jour. Sans la clé, aucune mise à jour de l\'app ne peut l\'ouvrir. Les fichiers reçus sont toujours au même endroit.</string>
     <string name="clear_history_aside">L\'ancien historique qui ne peut pas être ouvert est effacé aussi.</string>
     <string name="not_saved">Pas encore enregistré : le stockage du téléphone est plein, ou son stockage sécurisé ne donne pas la clé. SendCtrl continue d\'essayer tant qu\'il fonctionne ; d\'ici là, la modification n\'est qu\'en mémoire.</string>
-    <string name="settings_file_unreadable">Impossible pour le moment : vos réglages ne peuvent pas être lus. Rouvrez l\'app pour réessayer ou recommencer.</string>
+    <string name="settings_file_unreadable">Pas maintenant : réglages illisibles. Rouvrez l\'app.</string>
     <string name="settings_unreadable">Vos réglages ne peuvent pas être lus</string>
     <string name="settings_unreadable_body">Le fichier de vos réglages est endommagé ou vide. Rien n\'a été modifié. Tant qu\'il ne peut pas être lu, les réglages par défaut s\'appliquent, avec tout ce qui masque ou protège activé, et les changements de réglages ne sont pas enregistrés.</string>
     <string name="settings_unreadable_try_again">Réessayer</string>
