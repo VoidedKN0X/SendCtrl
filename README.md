@@ -184,8 +184,6 @@ The protocol tests run two SendCtrl engines against each other on 127.0.0.1. Wit
 
 SendCtrl is free and open source. If it's useful to you, you can support development on [GitHub Sponsors](https://github.com/sponsors/VoidedKN0X). In the app, tap your profile picture: **About** at the bottom of the You page has **Support SendCtrl** and **Report a bug**, which opens the [issue tracker](https://github.com/VoidedKN0X/SendCtrl/issues). Please report bugs and ideas with the [bug report and feature request forms](https://github.com/VoidedKN0X/SendCtrl/issues/new/choose). Starring the repo helps too.
 
-Found a security problem? Please don't open a public issue; see [SECURITY.md](SECURITY.md).
-
 ## The Ctrl series
 
 Native apps for self-hosted services and everyday tools, all with the same design. Most of them exist for Android and for Linux phones (postmarketOS / Phosh). The Android apps install from their Releases page or the [CtrlF-Droid](https://github.com/VoidedKN0X/CtrlF-Droid) F-Droid repo, the Linux apps with apk from the [Ctrl apk repository](https://github.com/VoidedKN0X/ctrl-apk).
