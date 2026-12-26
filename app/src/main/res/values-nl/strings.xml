@@ -346,4 +346,9 @@
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
     <string name="settings_shut">SendCtrl kan zijn instellingen niet lezen en verstuurt en ontvangt daarom nu niets. Andere apparaten zouden deze telefoon voor een ander toestel aanzien.</string>
     <string name="lock_erase_failed">De vergrendeling staat nog aan: niet alles is gewist. Probeer opnieuw.</string>
+    <string name="app_name">SendCtrl</string>
+    <string name="source_subtitle">github.com/VoidedKN0X/SendCtrl</string>
+    <string name="licence_subtitle">GNU General Public License v3.0</string>
+    <string name="about_footer">SendCtrl %1$s · VKNXWorks</string>
+    <string name="label_lock_brand">VKNXWorks · Ctrl</string>
 </resources>
