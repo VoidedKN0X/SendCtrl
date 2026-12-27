@@ -9,7 +9,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 CHECKED_LINE
 
 ### Fixed
-- **What you picked to send stays when Android closes SendCtrl in the background,** for example while you choose more files. Files that can no longer be read, and texts, are named so that you can pick them again. Before, the selection was empty. Found by reading the code.
+- **What you picked to send stays when Android closes SendCtrl in the background,** for example while you choose more files. Files that can no longer be read, and texts, are named so that you can pick them again. Before, only what you picked last was left.
 - "Forgot PIN?" also clears what was picked to send.
 - A settings file that couldn't be written to its end is deleted, not left half.
 

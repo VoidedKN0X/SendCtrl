@@ -75,13 +75,14 @@ class AppContainer(val context: Context) {
             // Still on the phone: the lock stays on.
             return false
         }
+        // Before the lock: with that off its page closes, and what comes after it here would no longer be done.
+        withContext(Dispatchers.Main) { hub.forgetPicks() }
         // The lock last; when that can't be saved it stays on.
         try {
             vault.disable()
         } catch (_: java.io.IOException) {
             return false
         }
-        withContext(Dispatchers.Main) { hub.forgetPicks() }
         AppLock.markUnlocked()
         return true
     }
