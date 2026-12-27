@@ -81,6 +81,7 @@ class AppContainer(val context: Context) {
         } catch (_: java.io.IOException) {
             return false
         }
+        withContext(Dispatchers.Main) { hub.forgetPicks() }
         AppLock.markUnlocked()
         return true
     }

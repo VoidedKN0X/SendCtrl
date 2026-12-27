@@ -10,6 +10,7 @@ CHECKED_LINE
 
 ### Fixed
 - **What you picked to send stays when Android closes SendCtrl in the background,** for example while you choose more files. Files that can no longer be read, and texts, are named so that you can pick them again. Before, the selection was empty. Found by reading the code.
+- "Forgot PIN?" also clears what was picked to send.
 - A settings file that couldn't be written to its end is deleted, not left half.
 
 ## v0.1.7 (2026-12-26)

@@ -102,6 +102,19 @@ class Hub(
     val lostPicks = MutableStateFlow<Pair<List<String>, Int>?>(null)
     /** Set once the selection of before a new start was asked for. */
     val picksAsked = java.util.concurrent.atomic.AtomicBoolean(false)
+    /** The selection of before a new start, while it is being read. */
+    @Volatile var picksBefore: android.os.Bundle? = null
+    private val sent = SentItems()
+
+    /** What is still to be sent: without what went out whole to every device it was sent to. */
+    fun toKeep(): List<Item> = selection.value.filterNot { it in sent }
+
+    /** "Forgot PIN?": nothing that was picked stays. */
+    fun forgetPicks() {
+        picksBefore = null
+        selection.value = emptyList()
+        lostPicks.value = null
+    }
     /** Devices ticked in "Multiple" mode. */
     val picked = MutableStateFlow<Set<String>>(emptySet())
 
@@ -236,7 +249,7 @@ class Hub(
                 val t = ev.transfer
                 val before = _transfers.value[t.id]
                 _transfers.value = _transfers.value + (t.id to t)
-                if (t.incoming) Notifier.cancel(context, Notifier.requestId(t.id))
+                if (t.incoming) Notifier.cancel(context, Notifier.requestId(t.id)) else sent.update(t)
                 if (t.state.ended && before?.state?.ended != true) {
                     if (!foreground) Notifier.ended(context, t)
                     scope.launch { update() }
@@ -310,6 +323,8 @@ class Hub(
         val e = engine ?: return emptyList()
         if (items.isEmpty()) return emptyList()
         val ids = devices.map { e.send(it, items) }
+        sent.sending(ids, items)
+        ids.forEach { id -> _transfers.value[id]?.let { sent.update(it) } }
         ReceiveService.start(context)
         return ids
     }
