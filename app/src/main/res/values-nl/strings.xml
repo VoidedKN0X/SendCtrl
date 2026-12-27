@@ -351,4 +351,6 @@
     <string name="licence_subtitle">GNU General Public License v3.0</string>
     <string name="about_footer">SendCtrl %1$s · VKNXWorks</string>
     <string name="label_lock_brand">VKNXWorks · Ctrl</string>
+    <string name="picks_lost_title">Kies deze opnieuw</string>
+    <string name="picks_lost_body">Android sloot SendCtrl op de achtergrond. Deze staan niet meer in je selectie:</string>
 </resources>

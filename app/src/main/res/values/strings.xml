@@ -379,4 +379,6 @@
     <string name="settings_unreadable_failed">That didn\'t work.</string>
     <string name="settings_shut">SendCtrl can\'t read its settings, so it neither sends nor receives now. Other devices would take this phone for another one.</string>
     <string name="lock_erase_failed">The app lock is still on: not everything could be deleted. Try again.</string>
+    <string name="picks_lost_title">Pick these again</string>
+    <string name="picks_lost_body">Android closed SendCtrl in the background. These are no longer in your selection:</string>
 </resources>

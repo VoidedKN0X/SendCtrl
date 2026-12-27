@@ -1,5 +1,6 @@
 package com.vknxworks.sendctrl
 
+import com.vknxworks.sendctrl.data.KeptPicks
 import com.vknxworks.sendctrl.ui.components.SettingsNotice
 import android.content.Intent
 import android.os.Bundle
@@ -38,6 +39,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val KEY_HANDLED_INTENTS = "handled_intents"
+private const val KEY_PICKS = "picks"
 
 class MainActivity : ComponentActivity() {
 
@@ -53,6 +55,9 @@ class MainActivity : ComponentActivity() {
     // that one must be taken; one taken before the process ended must not be taken twice.
     private var handledIntents: List<String> = emptyList()
 
+    /** The selection from before a new start, while it is being read. */
+    private var picksBefore: Bundle? = null
+
     private fun intentKey(i: Intent): String =
         listOf(i.action, i.dataString, i.type, i.extras?.keySet()?.sorted()?.joinToString(",") { k -> "$k=${i.extras?.get(k)}" })
             .joinToString("|")
@@ -65,6 +70,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putBundle(KEY_PICKS, picksBefore ?: KeptPicks.save(container.hub.selection.value, getString(R.string.text)))
         outState.putStringArrayList(KEY_HANDLED_INTENTS, ArrayList(handledIntents))
     }
 
@@ -117,6 +123,19 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         val c = container
+        // What was picked before Android ended the app comes first; what was just picked is added behind it.
+        if (c.hub.picksAsked.compareAndSet(false, true)) savedInstanceState?.getBundle(KEY_PICKS)?.let { b ->
+            picksBefore = b
+            val app = applicationContext
+            c.appScope.launch {
+                val (items, lost, all) = withContext(Dispatchers.IO) { KeptPicks.read(app, b) }
+                withContext(Dispatchers.Main) {
+                    c.hub.selection.value = items + c.hub.selection.value
+                    if (all > 0) c.hub.lostPicks.value = lost to all
+                    picksBefore = null
+                }
+            }
+        }
         // Hidden from screenshots until the saved settings say otherwise, and no frame drawn before they're in.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         val firstFrame = FirstFrameGate(this)

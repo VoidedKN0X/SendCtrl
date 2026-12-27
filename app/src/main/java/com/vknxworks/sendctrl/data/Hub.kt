@@ -98,6 +98,10 @@ class Hub(
 
     /** What you picked to send (kept across screens until sent or cleared). */
     val selection = MutableStateFlow<List<Item>>(emptyList())
+    /** What didn't come along over a new start of the app: some names, and how many there are. */
+    val lostPicks = MutableStateFlow<Pair<List<String>, Int>?>(null)
+    /** Set once the selection of before a new start was asked for. */
+    val picksAsked = java.util.concurrent.atomic.AtomicBoolean(false)
     /** Devices ticked in "Multiple" mode. */
     val picked = MutableStateFlow<Set<String>>(emptySet())
 

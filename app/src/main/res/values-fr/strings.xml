@@ -350,4 +350,6 @@
     <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
     <string name="settings_shut">SendCtrl ne peut pas lire ses réglages et n\'envoie ni ne reçoit rien pour le moment. Les autres appareils prendraient ce téléphone pour un autre.</string>
     <string name="lock_erase_failed">Verrouillage toujours actif : tout n\'a pas été supprimé. Réessayez.</string>
+    <string name="picks_lost_title">À choisir à nouveau</string>
+    <string name="picks_lost_body">Android a fermé SendCtrl en arrière-plan. Ceci n\'est plus dans votre sélection :</string>
 </resources>

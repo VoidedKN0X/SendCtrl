@@ -1,5 +1,7 @@
 package com.vknxworks.sendctrl.ui.send
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
@@ -209,6 +211,17 @@ fun SendScreen() {
     val scanning by hub.scanning.collectAsStateWithLifecycle()
     val pickers = rememberPickers()
     var adding by remember { mutableStateOf(false) }
+
+    val lost by hub.lostPicks.collectAsStateWithLifecycle()
+    lost?.let { (names, all) ->
+        val more = if (all > names.size) listOf(stringResource(R.string.and_n_more, all - names.size)) else emptyList()
+        CtrlAlertDialog(
+            onDismissRequest = { hub.lostPicks.value = null },
+            title = { Text(stringResource(R.string.picks_lost_title)) },
+            text = { Text(stringResource(R.string.picks_lost_body) + "\n\n" + (names + more).joinToString("\n"), Modifier.verticalScroll(rememberScrollState())) },
+            confirmButton = { TextButton(onClick = { hub.lostPicks.value = null }) { Text(stringResource(android.R.string.ok)) } },
+        )
+    }
 
     // Discovering: announce whenever this tab comes on screen (the others answer by registering with us).
     val lifecycle = LocalLifecycleOwner.current.lifecycle
