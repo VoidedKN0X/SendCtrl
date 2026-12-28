@@ -4,9 +4,9 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.1.8 (2026-12-27)
+## v0.1.8 (2026-12-28)
 
-CHECKED_LINE
+Checked before this release was published, with test builds shrunk like the released ones, made-up files, without network permission and without a crash. **On an Android emulator, with SendCtrl really ended by Android each time:** two files and a text were picked, SendCtrl was ended while the file page was open, and one more file was picked: 0.1.7 kept only the last one, 0.1.8 had all three files in the same order and named the text. A file that was deleted meanwhile was named; a file that another app shared to SendCtrl was still there once; with a PIN on, the selection and that message were only shown after the PIN; turning the screen while the selection was being read kept it. With test commands in place of a second device: the selection was empty after everything was sent, and came back when one of two devices refused. **On a Samsung Galaxy S9:** with a PIN on, SendCtrl was ended while the file page was open and one more file was picked: the selection and the message with the names came only after the PIN, and after "Forgot PIN?" the selection was empty and stayed empty after a new start; updating from 0.1.7 with the app lock on, where this phone's identity, the PIN and the history stayed; your settings saved to a file while Android ended SendCtrl behind the file page; and when the settings couldn't be read, no new file was left and an earlier one stayed as it was. **Only in automatic tests:** a settings file that couldn't be written to its end. **Not tried again,** because nothing in them changed: turning the lock off and on, the fingerprint, languages, large text and the light theme. **Not tried:** sending to a real second device. **Known:** a transfer ends when Android closes SendCtrl, as before.
 
 ### Fixed
 - **What you picked to send stays when Android closes SendCtrl in the background,** for example while you choose more files. Files that can no longer be read, and texts, are named so that you can pick them again. Before, only what you picked last was left.
