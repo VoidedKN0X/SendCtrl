@@ -58,6 +58,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 - **App lock** with its own PIN and optional fingerprint unlock (receiving in the background keeps working), **Hide in screenshots** / **Hide in recent apps**
 - **English, Dutch, French and German**, following your phone's language
 - **Ctrl look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (SendCtrl's is lime, or your wallpaper's), your phone's own fonts; landscape, tablet and foldable layouts
+- **Short vibrations** when you switch tabs, flip a switch or type your PIN; a firmer one after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 ## Requirements
 
