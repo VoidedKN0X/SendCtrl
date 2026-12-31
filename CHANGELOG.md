@@ -6,9 +6,10 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.9 (2026-12-31)
 
+Checked before this release was published, with builds shrunk like the released one, without network permission, with a made-up history, and without a crash. **On a Samsung Galaxy S9:** updated from 0.1.8 with the app lock on, where a wrong PIN was refused and the PIN, this phone's identity, the PIN for receiving and the history stayed; "Forgot PIN?" read to its end in German with the largest text, upright and on its side, and left with "Cancel"; the app lock turned off and on again, with a restart after each; and this phone's name changed with the phone on its side and its own keyboard open, in German with the largest text. **On an Android emulator:** "Forgot PIN?" in German, English, Dutch and French with the largest text, upright and on its side, to its last word, where 0.1.8 cut it off on its side; the question for the name with the keyboard open, upright and on its side, with normal text and in German with the largest: the typed text stayed in sight, also when the phone was turned, and "Save" saved it; and the menu of a received file on its side, to "Delete". **Not tried:** sending to or receiving from another device.
+
 ### Fixed
 - **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
-- **With the phone on its side, the menu of an entry in the history scrolls to its last line.**
 - With large text, the buttons beside the chosen files stand under the text instead of squeezing it.
 - With large text, titles get more lines instead of ending in dots.
 - **While you type in a question, the field stays in sight and the buttons come right after it.** Before, they were behind the keyboard, with large text and with the phone on its side.
