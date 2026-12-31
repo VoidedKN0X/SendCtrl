@@ -1,6 +1,8 @@
 package com.vknxworks.sendctrl.ui.history
 
 import android.net.Uri
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -77,18 +79,20 @@ fun EntryRow(e: HistoryEntry) {
     )
     if (menu) {
         CtrlBottomSheet(onDismissRequest = { menu = false }) {
-            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = Gutter, vertical = 8.dp))
-            if (e.isMessage) {
-                GroupRow(stringResource(R.string.copy), icon = Icons.Outlined.ContentCopy, onClick = { menu = false; copy(context, e.text) })
-            } else if (e.path.isNotEmpty()) {
-                GroupRow(stringResource(R.string.open), icon = Icons.AutoMirrored.Outlined.OpenInNew, onClick = { menu = false; open() })
-                GroupRow(stringResource(R.string.show_in_folder), icon = Icons.Outlined.Folder, onClick = { menu = false; showFolder(context, e.path) })
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = Gutter, vertical = 8.dp))
+                if (e.isMessage) {
+                    GroupRow(stringResource(R.string.copy), icon = Icons.Outlined.ContentCopy, onClick = { menu = false; copy(context, e.text) })
+                } else if (e.path.isNotEmpty()) {
+                    GroupRow(stringResource(R.string.open), icon = Icons.AutoMirrored.Outlined.OpenInNew, onClick = { menu = false; open() })
+                    GroupRow(stringResource(R.string.show_in_folder), icon = Icons.Outlined.Folder, onClick = { menu = false; showFolder(context, e.path) })
+                }
+                GroupRow(stringResource(R.string.delete), icon = Icons.Outlined.Delete, iconTint = CtrlColors.Error, onClick = {
+                    menu = false
+                    if (e.isMessage || e.path.isEmpty()) c.history.remove(e.id, false) else deleting = true
+                })
+                Spacer(Modifier.navigationBarsPadding().height(12.dp))
             }
-            GroupRow(stringResource(R.string.delete), icon = Icons.Outlined.Delete, iconTint = CtrlColors.Error, onClick = {
-                menu = false
-                if (e.isMessage || e.path.isEmpty()) c.history.remove(e.id, false) else deleting = true
-            })
-            Spacer(Modifier.navigationBarsPadding().height(12.dp))
         }
     }
     if (deleting) {

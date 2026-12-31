@@ -1,15 +1,11 @@
 package com.vknxworks.sendctrl.ui.components
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import com.vknxworks.sendctrl.ui.theme.islandToggle
-import com.vknxworks.sendctrl.ui.theme.islandTrack
-import com.vknxworks.sendctrl.ui.theme.islandBar
-import com.vknxworks.sendctrl.ui.theme.islandInset
-import com.vknxworks.sendctrl.ui.theme.glass
-
-import androidx.compose.ui.draw.shadow
-import com.vknxworks.sendctrl.ui.theme.PulseColors
-import com.vknxworks.sendctrl.ui.lock.GuardWindow
+import android.view.WindowManager
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
@@ -17,10 +13,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -33,39 +31,51 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -75,12 +85,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material3.ripple
-import androidx.compose.runtime.remember
+import androidx.compose.ui.window.DialogProperties
+import com.vknxworks.sendctrl.ui.lock.GuardWindow
 import com.vknxworks.sendctrl.ui.theme.CtrlColors
 import com.vknxworks.sendctrl.ui.theme.CtrlShapes
 import com.vknxworks.sendctrl.ui.theme.CtrlType
+import com.vknxworks.sendctrl.ui.theme.PulseColors
+import com.vknxworks.sendctrl.ui.theme.glass
+import com.vknxworks.sendctrl.ui.theme.islandBar
+import com.vknxworks.sendctrl.ui.theme.islandInset
+import com.vknxworks.sendctrl.ui.theme.islandToggle
+import com.vknxworks.sendctrl.ui.theme.islandTrack
 
 /*
  * Ctrl / Signal building blocks, shared in look with every Ctrl app. Screens use these instead of
@@ -117,7 +132,7 @@ fun StatusDot(active: Boolean, modifier: Modifier = Modifier, color: Color = if 
 @Composable
 fun StatusTag(text: String, active: Boolean, modifier: Modifier = Modifier, color: Color = if (active) CtrlColors.AccentText else CtrlColors.Inactive) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Text(text.uppercase(), style = CtrlType.Status, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text.uppercase(), style = CtrlType.Status, color = color, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.width(8.dp))
         StatusDot(active)
     }
@@ -174,7 +189,7 @@ fun CtrlHeroCard(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(label, style = CtrlType.LabelStrong, color = CtrlColors.Text, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, style = CtrlType.LabelStrong, color = CtrlColors.Text, modifier = Modifier.weight(1f), maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = CtrlType.LabelStrong, color = CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides CtrlColors.Text) {
@@ -307,7 +322,7 @@ fun CtrlButton(
             Icon(icon, null, Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
         }
-        Text(text, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.titleMedium, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -411,22 +426,67 @@ fun CtrlAlertDialog(
     // Protects a destructive confirmation from other apps' overlays while it shows.
     guard: Boolean = false,
 ) {
+    // In a low window (a phone on its side) or with large text, title and text scroll together: with large text the title alone left no room for the text.
+    val low = text != null && with(LocalDensity.current) { fontScale >= 1.3f || LocalWindowInfo.current.containerSize.height.toDp() < 480.dp }
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             GuardWindow(guard)
-            confirmButton()
+            KeyboardRoom()
+            // Under each other when they don't fit beside each other. Material's own row lets a button of two lines touch the next.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), itemVerticalAlignment = Alignment.CenterVertically) {
+                dismissButton?.invoke()
+                confirmButton()
+            }
         },
-        dismissButton = dismissButton,
-        title = title,
-        text = text,
-        modifier = Modifier.border(1.dp, CtrlColors.Outline, CtrlShapes.Dialog),
+        // Wider on a low screen: more of the text is in sight, and a button's words stay together.
+        properties = DialogProperties(usePlatformDefaultWidth = !low),
+        title = title.takeUnless { low },
+        text = if (low) ({ AllScrolls(title, text) }) else text,
+        modifier = (if (low) Modifier.padding(horizontal = 16.dp) else Modifier).border(1.dp, CtrlColors.Outline, CtrlShapes.Dialog),
         shape = CtrlShapes.Dialog,
         containerColor = CtrlColors.Surface,
         titleContentColor = CtrlColors.Text,
         textContentColor = CtrlColors.Muted,
         tonalElevation = 0.dp,
     )
+}
+
+/** Two more lines with large text, where a title of one line would end in dots. */
+@Composable
+internal fun textLines(normal: Int): Int = if (LocalDensity.current.fontScale >= 1.3f) normal + 2 else normal
+
+/**
+ * With the keyboard open, a question keeps to the room above it: Android only moved it up as far as the field, and the
+ * buttons stayed behind the keyboard. Android works out the place of a small window again only when it's asked to.
+ */
+@Composable
+private fun KeyboardRoom() {
+    val view = LocalView.current
+    val window = (view.parent as? DialogWindowProvider)?.window ?: return
+    @Suppress("DEPRECATION")
+    SideEffect { window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }
+    DisposableEffect(window) {
+        var open = false
+        ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, insets ->
+            val now = insets.isVisible(WindowInsetsCompat.Type.ime())
+            if (now != open) {
+                open = now
+                v.post { if (v.isAttachedToWindow) window.attributes = window.attributes }
+            }
+            ViewCompat.onApplyWindowInsets(v, insets)
+        }
+        onDispose { ViewCompat.setOnApplyWindowInsetsListener(window.decorView, null) }
+    }
+}
+
+@Composable
+private fun AllScrolls(title: (@Composable () -> Unit)?, text: (@Composable () -> Unit)?) {
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        title?.let { CompositionLocalProvider(LocalContentColor provides CtrlColors.Text) { ProvideTextStyle(MaterialTheme.typography.headlineSmall, it) } }
+        // A part of the text that scrolls by itself needs a limit here. A list longer than this one scrolls by itself.
+        Box(Modifier.heightIn(max = 4000.dp)) { text?.invoke() }
+    }
 }
 
 /**
@@ -448,8 +508,23 @@ fun CtrlBottomSheet(
         contentColor = CtrlColors.Text,
         tonalElevation = 0.dp,
         dragHandle = { BottomSheetDefaults.DragHandle(color = CtrlColors.ControlOutline) },
-        content = content,
+        content = {
+            SheetBars()
+            content()
+        },
     )
+}
+
+/** A sheet is a window of its own, and Material sets the colour of its status bar letters only once: they follow a change between light and dark here. */
+@Composable
+internal fun SheetBars() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val dark = com.vknxworks.sendctrl.ui.theme.LocalCtrlColors.current.isDark
+    androidx.compose.runtime.SideEffect {
+        (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.let { w ->
+            androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
+        }
+    }
 }
 
 // ---------- Bottom bar ----------

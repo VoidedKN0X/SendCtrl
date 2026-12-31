@@ -257,7 +257,7 @@ fun SendScreen() {
                             count,
                             bytes(context, selection.sumOf { it.size }),
                             icon = Icons.AutoMirrored.Outlined.ViewList,
-                            trailing = {
+                            wordButton = true, trailing = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     TextButton(onClick = { nav.navigate(SelectionRoute) }) { Text(stringResource(R.string.edit), color = CtrlColors.AccentText) }
                                     CtrlSquareButton(Icons.Outlined.ClearAll, stringResource(R.string.clear), onClick = { hub.selection.value = emptyList() }, size = 40.dp)
