@@ -13,9 +13,9 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 ## Screenshots
 
 <p>
-<img src=".github/assets/screenshots/1-send.png" width="200" alt="Send">
-<img src=".github/assets/screenshots/2-receive.png" width="200" alt="Receive">
-<img src=".github/assets/screenshots/3-share-via-link.png" width="200" alt="Share via link">
+<img src=".github/assets/screenshots/1-receive.png" width="200" alt="Receive">
+<img src=".github/assets/screenshots/2-send.png" width="200" alt="Send">
+<img src=".github/assets/screenshots/3-link.png" width="200" alt="Link">
 <img src=".github/assets/screenshots/4-receive-light.png" width="200" alt="Receive light">
 </p>
 
