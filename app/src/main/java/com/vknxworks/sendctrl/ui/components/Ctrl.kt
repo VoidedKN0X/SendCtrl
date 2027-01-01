@@ -395,9 +395,11 @@ fun CtrlTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
+    isError: Boolean = false,
 ) {
     OutlinedTextField(
         value = value,
+        isError = isError,
         onValueChange = onValueChange,
         modifier = modifier,
         label = label,
@@ -572,6 +574,7 @@ fun CtrlBottomSheet(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ModalBottomSheet(
+        modifier = panelTop(),
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         shape = CtrlShapes.Sheet,

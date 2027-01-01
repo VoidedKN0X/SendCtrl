@@ -4,6 +4,16 @@ What changed in each SendCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.10 (2027-01-01)
+
+Checked before this release was published, with builds shrunk like the released one, without internet, and without a crash. **On a Samsung Galaxy S9:** updated from 0.1.9 with the app lock on, where a wrong PIN was refused and the right one opened the app; a new PIN, with Back tapped twice while it was being saved; the lock off and on again, with restarts; a text picked to send; wrong ports under "Add by address", which were marked; 17 settings changed, which were kept after a restart; and its tallest panel, when to lock again, in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. **Not tried:** sending to or receiving from another device, and a real fingerprint; nothing in them changed.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. SendCtrl has the same kind of panel; a narrow strip above it stays free now.
+- **The port under "Add by address" stays as you type it.** A point was left out before, so that 53.5 became 535. A port that can't exist is marked, and "Add" can't be pressed.
+- In the settings, the icons of rows with a switch have the same tile as the other rows.
+- With large text or the phone on its side, the question about settings that can't be read scrolls to its end, like the other questions.
+
 ## v0.1.9 (2026-12-31)
 
 Checked before this release was published, with builds shrunk like the released one, without network permission, with a made-up history, and without a crash. **On a Samsung Galaxy S9:** updated from 0.1.8 with the app lock on, where a wrong PIN was refused and the PIN, this phone's identity, the PIN for receiving and the history stayed; "Forgot PIN?" read to its end in German with the largest text, upright and on its side, and left with "Cancel"; the app lock turned off and on again, with a restart after each; and this phone's name changed with the phone on its side and its own keyboard open, in German with the largest text. **On an Android emulator:** "Forgot PIN?" in German, English, Dutch and French with the largest text, upright and on its side, to its last word, where 0.1.8 cut it off on its side; the question for the name with the keyboard open, upright and on its side, with normal text and in German with the largest: the typed text stayed in sight, also when the phone was turned, and "Save" saved it; the menu of a received file on its side, to "Delete"; and 21 settings, all changed and still there after a new start. **Not tried:** sending to or receiving from another device.

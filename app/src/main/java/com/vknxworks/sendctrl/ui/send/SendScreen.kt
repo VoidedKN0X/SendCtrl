@@ -369,6 +369,7 @@ fun AddByAddressDialog(defaultPort: Int, onDismiss: () -> Unit) {
     val c = context.container
     var host by remember { mutableStateOf("") }
     var port by remember { mutableStateOf(defaultPort.toString()) }
+    val portOk = port.isEmpty() || port.toIntOrNull() in 1..65535
     CtrlAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.add_by_address), style = MaterialTheme.typography.titleLarge) },
@@ -376,11 +377,11 @@ fun AddByAddressDialog(defaultPort: Int, onDismiss: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.add_by_address_note), style = MaterialTheme.typography.bodyMedium)
                 CtrlTextField(host, { host = it.trim() }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.ip_address)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-                CtrlTextField(port, { port = it.filter(Char::isDigit).take(5) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.port)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                CtrlTextField(port, { port = it.trim().take(9) }, Modifier.fillMaxWidth(), isError = !portOk, label = { Text(stringResource(R.string.port)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             }
         },
         confirmButton = {
-            TextButton(enabled = host.isNotBlank(), onClick = {
+            TextButton(enabled = host.isNotBlank() && portOk, onClick = {
                 onDismiss()
                 var h = host
                 var p = port.toIntOrNull() ?: 53317

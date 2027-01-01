@@ -25,8 +25,8 @@ android {
         minSdk = 35
         targetSdk = 36
         // Bump both to publish a new release (see CHANGELOG.md).
-        versionCode = 10
-        versionName = "0.1.9"
+        versionCode = 11
+        versionName = "0.1.10"
         // 64-bit ARM phones only (arm64-v8a), like every Ctrl app. For a local emulator test only,
         // `-Pctrl.emulatorAbi=x86_64` adds that ABI; CI and releases never set it.
         ndk { abiFilters += listOf("arm64-v8a") + listOfNotNull(providers.gradleProperty("ctrl.emulatorAbi").orNull) }
@@ -107,7 +107,8 @@ kotlin {
 // Google-free: no Google library may reach the APK, not even transitively. AndroidX's
 // concurrent-futures pulls Guava's one-interface listenablefuture jar, and profileinstaller
 // (baseline-profile installation, not needed for an offline app) pulls concurrent-futures.
-configurations.configureEach {
+// Lint needs Guava for itself.
+configurations.matching { !it.name.contains("Lint") }.configureEach {
     exclude(group = "com.google.guava")
     exclude(group = "androidx.profileinstaller", module = "profileinstaller")
 }
